@@ -254,7 +254,7 @@ document.documentElement.classList.add('gated');
 
   <section class="zine" id="zine">
     <div class="tn-ad">
-      <button class="tn-pic" type="button" id="tnopen" aria-label="Open the TUNNEL Issue One preview"><img src="tunnel/ad.jpg?v=3" alt="Close-up of the TUNNEL Supplement #1 cover: a shirtless cop in a peaked cap"><span>Click to open →</span></button>
+      <button class="tn-pic" type="button" id="tnopen" aria-label="Open the TUNNEL Issue One preview"><img src="tunnel/ad.jpg?v=4" alt="Close-up of the TUNNEL Supplement #1 cover: a shirtless cop in a peaked cap"><span>Click to open →</span></button>
       <div class="tn-txt">
         <small>Supplement #1 · Adults only</small>
         <h2 class="zt" style="border:0;padding:0;margin:0">Preview Tunnel<br>Issue One</h2>
@@ -465,7 +465,7 @@ document.getElementById('sub').addEventListener('submit',function(e){
 var R=document.getElementById('reader'),st=document.getElementById('rdstage'),bk=document.getElementById('rdbook'),cnt=document.getElementById('rdcount');
 if(!R)return;
 var P=28,mode='',i=0,last=null,root=document.documentElement;
-function src(n){return 'tunnel/p-'+(n<10?'0':'')+n+'.jpg?v=3'}
+function src(n){return 'tunnel/p-'+(n<10?'0':'')+n+'.jpg?v=4'}
 function face(n,cls){return '<div class="rd-face '+cls+'"><img data-s="'+src(n)+'" alt="TUNNEL page '+n+'"></div>'}
 function build(m){mode=m;st.classList.toggle('one',m==='one');var h='',k;
   if(m==='one'){for(k=1;k<=P;k++)h+='<div class="rd-leaf">'+face(k,'')+'</div>';}
