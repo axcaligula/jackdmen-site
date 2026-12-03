@@ -329,6 +329,7 @@ footer .legal{width:100%;font-size:1rem}
 .cd b{display:block;font-weight:400;font-size:clamp(1.9rem,8vw,4.2rem);line-height:1;color:#fff;font-variant-numeric:tabular-nums}
 .cd span{font-size:1rem;text-transform:uppercase;color:var(--muted);letter-spacing:.1em}
 html.reading .bar{position:fixed;top:0;left:0;right:0}
+@media(min-width:700px) and (max-width:1400px){.bar nav{gap:.4rem .9rem;font-size:.95rem}}.tn-ad.nv .zt.big{font-size:clamp(2.4rem,6vw,4.2rem);overflow-wrap:anywhere}
 .tn-ad.rh2 .btn.alt,.tn-ad.rh3 .btn.alt{background:#04060d;color:#fff}.tn-ad.t2 .tn-pic img{object-fit:cover}
 </style>
 </head>
@@ -354,6 +355,7 @@ document.documentElement.classList.add('gated');
       <div class="menu" role="menu"><a href="#top" role="menuitem">Home</a><button type="button" data-open="pin" role="menuitem">Pin-Ups</button><button type="button" data-open="game" role="menuitem">Make your leather man</button><button type="button" data-open="log" role="menuitem">Captain&rsquo;s Log</button></div></div>
     <a href="#zine">TUNNEL</a>
     <a href="#ruff">RUFF HAUS</a>
+    <a href="#novelas">NOVELAS</a>
     <a href="#whatsnew">WHAT’S NEW</a>
     <a href="#soon">COMING SOON</a>
     <a href="#shop">SHOP</a>
@@ -540,7 +542,7 @@ document.documentElement.classList.add('gated');
 <footer id="about">
   <div class="in">
     <nav class="links" aria-label="Footer">
-      <a href="#top">JACKDMEN</a><a href="#zine">TUNNEL</a><a href="#ruff">RUFF HAUS</a><a href="#whatsnew">WHAT’S NEW</a><a href="#soon">COMING SOON</a><a href="#shop">SHOP</a><a href="#about">HISTORY</a><a href="#feed">POSTS</a><a href="#contact">CONTACT</a>
+      <a href="#top">JACKDMEN</a><a href="#zine">TUNNEL</a><a href="#ruff">RUFF HAUS</a><a href="#novelas">NOVELAS</a><a href="#whatsnew">WHAT’S NEW</a><a href="#soon">COMING SOON</a><a href="#shop">SHOP</a><a href="#about">HISTORY</a><a href="#feed">POSTS</a><a href="#contact">CONTACT</a>
     </nav>
     <div class="links"><a href="#about">Privacy</a><a href="#about">Instagram</a><a href="#club">Newsletter</a></div>
     <div class="legal">Copyright © 2026 JACKDMEN.COM. All models are 18 years old or older, of course. Questions: use the contact form above.</div>
@@ -754,6 +756,18 @@ document.getElementById('sub').addEventListener('submit',function(e){
       </div>
     </div>
   </section></div></div>
+<div class="ov" id="novov" role="dialog" aria-modal="true" aria-label="Novelas"><div class="ovh"><b>Novelas</b><button class="btn" type="button" data-close>Close ✕</button></div><div class="in"><section class="zine">
+    <h2 class="zt big" style="border:0;padding:0;margin:0 0 1rem">Comics</h2>
+    <div class="tn-ad rh nv" style="background:#4a73e6">
+      <button class="tn-pic" type="button" data-book="novela" aria-label="Read Fire Island Queer Americano"><img src="novela/ad.jpg?v=1" alt="Page one of the comic Fire Island Queer Americano: a ferry pulling up to a dock, with the line I had arrived alone to the deserted island on the last ferry of the summer"></button>
+      <div class="tn-txt">
+        <small>Comic · 3 pages · Adults only</small>
+        <h2 class="zt big" style="border:0;padding:0;margin:0">Fire Island <span class="hs">Queer</span> Americano</h2>
+        <p>A summer romance in black and white. A lone ferry, a stranger on a porch, a night on the beach. Read it start to finish.</p>
+        <div class="tn-btns"><button class="btn" type="button" data-book="novela">Read now 18+</button></div>
+      </div>
+    </div>
+  </section></div></div>
 <div class="ov" id="logov" role="dialog" aria-modal="true" aria-label="Captain's Log"><div class="ovh"><b>Captain&rsquo;s Log</b><button class="btn" type="button" data-close>Close ✕</button></div><div class="in">
 <p class="lead">Notes from the captain. New entries as they happen.</p>
 <div class="logfeed">
@@ -798,13 +812,13 @@ document.getElementById('sub').addEventListener('submit',function(e){
 <div id="reader" role="dialog" aria-modal="true" aria-label="TUNNEL Supplement #1 preview">
   <div class="rd-top"><b>TUNNEL · Police Issue</b><button class="btn" id="rdclose" type="button">Close ✕</button></div>
   <div class="rd-stage" id="rdstage"><div class="rd-zoom" id="rdzoom"><div class="rd-book" id="rdbook"></div></div></div>
-  <div class="rd-bar"><button class="btn" id="rdprev" type="button" aria-label="Previous page">← Back</button><span id="rdcount" aria-live="polite">Cover</span><button class="btn" id="rdnext" type="button" aria-label="Next page">Next →</button><a class="btn alt" style="background:#2f56d9;color:#fff" href="https://jackdmen.storenvy.com/" target="_blank" rel="noopener">Buy here →</a></div>
+  <div class="rd-bar"><button class="btn" id="rdprev" type="button" aria-label="Previous page">← Back</button><span id="rdcount" aria-live="polite">Cover</span><button class="btn" id="rdnext" type="button" aria-label="Next page">Next →</button><a class="btn alt" id="rdbuy" style="background:#2f56d9;color:#fff" href="https://jackdmen.storenvy.com/" target="_blank" rel="noopener">Buy here →</a></div>
   <p class="rd-note" id="rdnote" hidden>Drawn and published on Lexington Ave, Manhattan, in 2013. Released at the NYC Comics Festival.</p>
 <script>
 (function(){
 var R=document.getElementById('reader'),st=document.getElementById('rdstage'),bk=document.getElementById('rdbook'),cnt=document.getElementById('rdcount');
 if(!R)return;
-var BKS={tunnel:{ar:'.647',P:28,dir:'tunnel',v:4,t:'TUNNEL · Police Issue',n:'TUNNEL Supplement #1 preview',a:'TUNNEL'},ruff:{ar:'.7',P:20,dir:'ruff',v:2,t:'RUFF HAUS · Supplement #1',n:'Ruff Haus Supplement #1 preview',a:'Ruff Haus'},ruff2:{ar:'.7',P:20,dir:'ruff2',v:1,t:'RUFF HAUS · Supplement #2',n:'Ruff Haus Supplement #2 preview',a:'Ruff Haus 2'},ruff3:{ar:'.762',P:12,dir:'ruff3',v:1,t:'RUFF HAUS · Supplement #3 · Exposed',n:'Ruff Haus Supplement #3 preview',a:'Ruff Haus 3'}},CUR=BKS.tunnel,P=28,mode='',i=0,last=null,root=document.documentElement;
+var BKS={tunnel:{ar:'.647',P:28,dir:'tunnel',v:4,t:'TUNNEL · Police Issue',n:'TUNNEL Supplement #1 preview',a:'TUNNEL'},ruff:{ar:'.7',P:20,dir:'ruff',v:2,t:'RUFF HAUS · Supplement #1',n:'Ruff Haus Supplement #1 preview',a:'Ruff Haus'},ruff2:{ar:'.7',P:20,dir:'ruff2',v:1,t:'RUFF HAUS · Supplement #2',n:'Ruff Haus Supplement #2 preview',a:'Ruff Haus 2'},ruff3:{ar:'.762',P:12,dir:'ruff3',v:1,t:'RUFF HAUS · Supplement #3 · Exposed',n:'Ruff Haus Supplement #3 preview',a:'Ruff Haus 3'},novela:{ar:'.7',P:4,dir:'novela',v:1,t:'NOVELAS · Fire Island Queer Americano',n:'Fire Island Queer Americano comic',a:'Fire Island Queer Americano'}},CUR=BKS.tunnel,P=28,mode='',i=0,last=null,root=document.documentElement;
 function src(n){return CUR.dir+'/p-'+(n<10?'0':'')+n+'.jpg?v='+CUR.v}
 function face(n,cls){return '<div class="rd-face '+cls+'"><img data-s="'+src(n)+'" alt="'+CUR.a+' page '+n+'"></div>'}
 function build(m){mode=m;st.classList.toggle('one',m==='one');var h='',k;
@@ -820,7 +834,7 @@ function z(){var L=[].slice.call(bk.children),n=L.length;
   else{bk.style.transform='none';cnt.textContent=i===0?'Cover':'Page '+(i+1)+' / '+P}}
 function go(d){i=Math.max(0,Math.min(max(),i+d));z();if(typeof lens!=='undefined')lens.style.display='none'}
 function want(){return 'two'}
-function open(k){if(window.closeAllOv)window.closeAllOv();CUR=BKS[typeof k==='string'?k:'tunnel'];P=CUR.P;R.style.setProperty('--ar',CUR.ar);R.setAttribute('aria-label',CUR.n);document.querySelector('.rd-top b').textContent=CUR.t;document.getElementById('rdnote').hidden=CUR!==BKS.ruff;last=document.activeElement;i=0;build(want());R.classList.add('on');root.classList.add('reading');document.getElementById('rdclose').focus()}
+function open(k){if(window.closeAllOv)window.closeAllOv();CUR=BKS[typeof k==='string'?k:'tunnel'];P=CUR.P;R.style.setProperty('--ar',CUR.ar);R.setAttribute('aria-label',CUR.n);document.querySelector('.rd-top b').textContent=CUR.t;document.getElementById('rdnote').hidden=CUR!==BKS.ruff;document.getElementById('rdbuy').style.display=CUR===BKS.novela?'none':'';last=document.activeElement;i=0;build(want());R.classList.add('on');root.classList.add('reading');document.getElementById('rdclose').focus()}
 function close(){R.classList.remove('on');if(!document.querySelector('.ov.on'))root.classList.remove('reading');if(last&&last.focus)last.focus()}
 document.getElementById('tnopen').addEventListener('click',function(){open('tunnel')});
 document.getElementById('tnopen2').addEventListener('click',function(){open('tunnel')});
@@ -869,7 +883,7 @@ window.addEventListener('resize',function(){if(R.classList.contains('on')&&want(
 <script>
 (function(){
 var root=document.documentElement,$=function(i){return document.getElementById(i)};
-var ov={pin:$('pinov'),game:$('gameov'),wn:$('wnov'),daddy:$('daddyov'),log:$('logov'),ruff:$('ruffov')},lb=$('lb'),cur=null,last=null;
+var ov={pin:$('pinov'),game:$('gameov'),wn:$('wnov'),daddy:$('daddyov'),log:$('logov'),ruff:$('ruffov'),nov:$('novov')},lb=$('lb'),cur=null,last=null;
 function openO(k){closeAll();last=document.activeElement;cur=ov[k];cur.classList.add('on');cur.scrollTop=0;root.classList.add('reading');if(k==='wn'){var v=$('neonv');if(v){v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){})}}}
 window.closeAllOv=function(){closeAll()};
 function closeAll(){var rd=$('reader');if(rd)rd.classList.remove('on');var nv=$('neonv');if(nv)nv.pause();for(var k in ov)ov[k].classList.remove('on');lb.classList.remove('on');root.classList.remove('reading');cur=null;dd.classList.remove('open');ddb.setAttribute('aria-expanded','false')}
@@ -878,6 +892,7 @@ ddb.addEventListener('click',function(e){e.stopPropagation();var o=!dd.classList
 document.addEventListener('click',function(e){if(!dd.contains(e.target)){dd.classList.remove('open');ddb.setAttribute('aria-expanded','false')}});
 [].forEach.call(document.querySelectorAll('[data-open]'),function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-open');dd.classList.remove('open');openO(k)})});
 [].forEach.call(document.querySelectorAll('[data-close]'),function(b){b.addEventListener('click',function(){if(lb.classList.contains('on')){lb.classList.remove('on');if(!cur)root.classList.remove('reading')}else{closeAll();if(last&&last.focus)last.focus()}})});
+[].forEach.call(document.querySelectorAll('a[href="#novelas"]'),function(a){a.addEventListener('click',function(e){e.preventDefault();openO('nov')})});
 [].forEach.call(document.querySelectorAll('a[href="#ruff"]'),function(a){a.addEventListener('click',function(e){e.preventDefault();openO('ruff')})});
 [].forEach.call(document.querySelectorAll('a[href="#whatsnew"]'),function(a){a.addEventListener('click',function(e){e.preventDefault();openO('wn')})});
 (function(){var h=$('dripT');if(!h)return;var sp=h.firstElementChild,t=sp.textContent,o='',k,n=0;
