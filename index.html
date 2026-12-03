@@ -148,10 +148,10 @@ main{max-width:1200px;margin:0 auto;padding:0 1.2rem 3rem}
 html.reading,html.reading body{overflow:hidden}
 #reader{position:fixed;inset:0;z-index:900;background:#04060d;display:none;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;padding:.5rem}
 #reader.on{display:flex}
-#reader::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(4,6,13,.25),rgba(4,6,13,.25)),url(img/plate.webp) 0 0/360px auto;pointer-events:none}
+#reader::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(4,6,13,.25),rgba(4,6,13,.25)),url(img/plate.webp?v=2) 0 0/240px 240px;pointer-events:none}
 #reader.on::before{animation:plin .9s cubic-bezier(.2,.8,.2,1) both,pldrift 36s linear .9s infinite}
 @keyframes plin{from{transform:translateY(100%)}to{transform:none}}
-@keyframes pldrift{from{background-position:0 0,0 0}to{background-position:0 0,0 -598px}}
+@keyframes pldrift{from{background-position:0 0,0 0}to{background-position:0 0,0 -240px}}
 @media (prefers-reduced-motion:reduce){#reader.on::before{animation:none}}
 .rd-top{position:absolute;top:.6rem;left:.8rem;right:.8rem;display:flex;justify-content:space-between;align-items:center}
 .rd-top b{font-weight:400;font-size:1.8rem;color:#fff;letter-spacing:.05em}
