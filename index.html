@@ -329,7 +329,7 @@ footer .legal{width:100%;font-size:1rem}
 .cd b{display:block;font-weight:400;font-size:clamp(1.9rem,8vw,4.2rem);line-height:1;color:#fff;font-variant-numeric:tabular-nums}
 .cd span{font-size:1rem;text-transform:uppercase;color:var(--muted);letter-spacing:.1em}
 html.reading .bar{position:fixed;top:0;left:0;right:0}
-.tn-ad.t2.rh2 .btn.alt,.tn-ad.t2.rh3 .btn.alt{background:#04060d;color:#fff}.tn-ad.t2 .tn-pic img{object-fit:cover}
+.tn-ad.rh2 .btn.alt,.tn-ad.t2.rh3 .btn.alt{background:#04060d;color:#fff}.tn-ad.t2 .tn-pic img{object-fit:cover}
 </style>
 </head>
 <body>
@@ -480,8 +480,15 @@ document.documentElement.classList.add('gated');
       </div>
     </div>
   
-    <div class="tn-ad t2 rh2" style="background:#9a62c8"><div class="tn-pic"><img src="ruff/ruff2.jpg" alt="Cover of Ruff Haus Supplement #2, the Summer Romance Issue, coming soon"><b class="cs2">COMING SOON</b></div>
-      <div class="tn-txt"><small>Summer Romance Issue · Coming soon · Adults only</small><h2 class="zt big" style="border:0;padding:0;margin:0">Ruff Haus <span class="hs">#</span>2</h2><p>Ruff Haus issue 2 is on the way. Join the list to hear first.</p><div class="tn-btns"><a class="btn alt" href="#club">Get notified</a></div></div></div>
+    <div class="tn-ad rh rh2" style="background:#9a62c8">
+      <button class="tn-pic" type="button" data-book="ruff2" aria-label="Open the Ruff Haus Issue Two preview"><img src="ruff2/ad.jpg?v=1" alt="Cover of Ruff Haus Supplement #2, the Summer Romance Issue: a muscular man in a cowboy hat holding a martini, wading in the ocean"></button>
+      <div class="tn-txt">
+        <small>Supplement #2 · Summer Romance Issue · Adults only</small>
+        <h2 class="zt big" style="border:0;padding:0;margin:0">Ruff Haus <span class="hs">#</span>2</h2>
+        <p>The Summer Romance Issue. A Fire Island guide, comics, fake ads and dirty stories. Flip through the preview.</p>
+        <div class="tn-btns"><button class="btn" type="button" data-book="ruff2">Read now 18+</button><a class="btn alt" href="https://jackdmen.storenvy.com/" target="_blank" rel="noopener">Buy here →</a></div>
+      </div>
+    </div>
     <div class="tn-ad t2 rh3" style="background:#f2b705"><div class="tn-pic"><img src="ruff/ruff3.jpg" alt="Cover of Ruff Haus issue 3, black glitter with yellow stripes and a hard-hat worker in chains, coming soon"><b class="cs2">COMING SOON</b></div>
       <div class="tn-txt"><small>Exposed · Coming soon · Adults only</small><h2 class="zt big" style="border:0;padding:0;margin:0">Ruff Haus <span class="hs">#</span>3</h2><p>Ruff Haus issue 3 is on the way. Join the list to hear first.</p><div class="tn-btns"><a class="btn alt" href="#club">Get notified</a></div></div></div>
   </section>
@@ -760,7 +767,7 @@ document.getElementById('sub').addEventListener('submit',function(e){
 (function(){
 var R=document.getElementById('reader'),st=document.getElementById('rdstage'),bk=document.getElementById('rdbook'),cnt=document.getElementById('rdcount');
 if(!R)return;
-var BKS={tunnel:{ar:'.647',P:28,dir:'tunnel',v:4,t:'TUNNEL · Police Issue',n:'TUNNEL Supplement #1 preview',a:'TUNNEL'},ruff:{ar:'.7',P:20,dir:'ruff',v:2,t:'RUFF HAUS · Supplement #1',n:'Ruff Haus Supplement #1 preview',a:'Ruff Haus'}},CUR=BKS.tunnel,P=28,mode='',i=0,last=null,root=document.documentElement;
+var BKS={tunnel:{ar:'.647',P:28,dir:'tunnel',v:4,t:'TUNNEL · Police Issue',n:'TUNNEL Supplement #1 preview',a:'TUNNEL'},ruff:{ar:'.7',P:20,dir:'ruff',v:2,t:'RUFF HAUS · Supplement #1',n:'Ruff Haus Supplement #1 preview',a:'Ruff Haus'},ruff2:{ar:'.7',P:20,dir:'ruff2',v:1,t:'RUFF HAUS · Supplement #2',n:'Ruff Haus Supplement #2 preview',a:'Ruff Haus 2'}},CUR=BKS.tunnel,P=28,mode='',i=0,last=null,root=document.documentElement;
 function src(n){return CUR.dir+'/p-'+(n<10?'0':'')+n+'.jpg?v='+CUR.v}
 function face(n,cls){return '<div class="rd-face '+cls+'"><img data-s="'+src(n)+'" alt="'+CUR.a+' page '+n+'"></div>'}
 function build(m){mode=m;st.classList.toggle('one',m==='one');var h='',k;
