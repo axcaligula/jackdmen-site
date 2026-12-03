@@ -907,7 +907,7 @@ document.getElementById('sub').addEventListener('submit',function(e){
 (function(){
 var R=document.getElementById('reader'),st=document.getElementById('rdstage'),bk=document.getElementById('rdbook'),cnt=document.getElementById('rdcount');
 if(!R)return;
-var BKS={tunnel:{ar:'.647',P:28,dir:'tunnel',v:4,t:'TUNNEL · Police Issue',n:'TUNNEL Supplement #1 preview',a:'TUNNEL'},ruff:{ar:'.7',P:20,dir:'ruff',v:2,t:'RUFF HAUS · Supplement #1',n:'Ruff Haus Supplement #1 preview',a:'Ruff Haus'},ruff2:{ar:'.7',P:20,dir:'ruff2',v:1,t:'RUFF HAUS · Supplement #2',n:'Ruff Haus Supplement #2 preview',a:'Ruff Haus 2'},ruff3:{ar:'.762',P:12,dir:'ruff3',v:1,t:'RUFF HAUS · Supplement #3 · Exposed',n:'Ruff Haus Supplement #3 preview',a:'Ruff Haus 3'},novela:{ar:'.7',P:4,dir:'novela',v:1,t:'NOVELAS · Fire Island Queer Americano',n:'Fire Island Queer Americano comic',a:'Fire Island Queer Americano'}},CUR=BKS.tunnel,P=28,mode='',i=0,last=null,root=document.documentElement;
+var BKS={tunnel:{ar:'.647',P:28,dir:'tunnel',v:4,t:'TUNNEL · Police Issue',n:'TUNNEL Supplement #1 preview',a:'TUNNEL'},ruff:{ar:'.7',P:20,dir:'ruff',v:2,t:'RUFF HAUS · Supplement #1',n:'Ruff Haus Supplement #1 preview',a:'Ruff Haus'},ruff2:{ar:'.7',P:20,dir:'ruff2',v:1,t:'RUFF HAUS · Supplement #2',n:'Ruff Haus Supplement #2 preview',a:'Ruff Haus 2'},ruff3:{ar:'.762',P:12,dir:'ruff3',v:1,t:'RUFF HAUS · Supplement #3 · Exposed',n:'Ruff Haus Supplement #3 preview',a:'Ruff Haus 3'},novela:{ar:'.7',P:4,nb:1,dir:'novela',v:1,t:'NOVELAS · Fire Island Queer Americano',n:'Fire Island Queer Americano comic',a:'Fire Island Queer Americano'}},CUR=BKS.tunnel,P=28,mode='',i=0,last=null,root=document.documentElement;
 function src(n){return CUR.dir+'/p-'+(n<10?'0':'')+n+'.jpg?v='+CUR.v}
 function face(n,cls){return '<div class="rd-face '+cls+'"><img data-s="'+src(n)+'" alt="'+CUR.a+' page '+n+'"></div>'}
 function build(m){mode=m;st.classList.toggle('one',m==='one');var h='',k;
@@ -915,11 +915,11 @@ function build(m){mode=m;st.classList.toggle('one',m==='one');var h='',k;
   else{for(k=1;k<=P/2;k++)h+='<div class="rd-leaf">'+face(2*k-1,'sh')+face(2*k,'bk sh')+'</div>';}
   bk.innerHTML=h;i=Math.min(i,m==='one'?P-1:P/2);z();load()}
 function load(){var im=[].slice.call(bk.querySelectorAll('img[data-s]'));var t=0;im.forEach(function(x,n){setTimeout(function(){x.src=x.getAttribute('data-s');x.removeAttribute('data-s')},n<8?0:200+n*60)})}
-function max(){return mode==='one'?P-1:P/2}
+function max(){return mode==='one'?P-1:P/2-(CUR.nb?1:0)}
 function z(){var L=[].slice.call(bk.children),n=L.length;
   L.forEach(function(l,k){var t=k<i;l.classList.toggle('t',t);l.style.zIndex=t?k+1:n-k});
-  if(mode==='two'){bk.style.transform=i===0?'translateX(-25%)':(i===n?'translateX(25%)':'none');
-    cnt.textContent=i===0?'Cover':(i===n?'Back cover':'Pages '+(2*i)+'–'+(2*i+1))}
+  if(mode==='two'){bk.style.transform=i===0?'translateX(-25%)':(i===n&&!CUR.nb?'translateX(25%)':'none');
+    cnt.textContent=i===0?'Cover':(i===n&&!CUR.nb?'Back cover':'Pages '+(2*i)+'–'+(2*i+1))}
   else{bk.style.transform='none';cnt.textContent=i===0?'Cover':'Page '+(i+1)+' / '+P}}
 function go(d){i=Math.max(0,Math.min(max(),i+d));z();if(typeof lens!=='undefined')lens.style.display='none'}
 function want(){return 'two'}
