@@ -291,6 +291,11 @@ footer .legal{width:100%;font-size:1rem}
 .egp{height:100%;aspect-ratio:1/1;background:#6b7a2f;transition:background-color .9s ease;border:3px solid #000}
 .egp img{width:100%;height:100%;display:block;object-fit:contain}
 .card.eagle .ci{padding:.8rem}
+#lb .lbp{display:flex;gap:.6rem;align-items:center;justify-content:center;min-width:0}
+#lb .lbp img{min-width:0;width:100%;height:auto;max-height:80vh}#lb .lbp #lbimg2:not([hidden]),#lb .lbp #lbimg:not(:only-child){}#lb .lbp.two img{width:48%}
+#lb .lbp img[hidden]{display:none}
+.card .clk{cursor:pointer}.card .ci.clk:hover,.card .ci.clk:focus-visible{outline:4px solid var(--tape);outline-offset:-4px}
+.card h3.clk:hover{color:var(--tape)}
 </style>
 </head>
 <body>
@@ -674,7 +679,7 @@ document.getElementById('sub').addEventListener('submit',function(e){
 <button class="tg" type="button" data-k="jock" aria-pressed="false">Jock <span>off</span></button>
 <button class="tg" type="button" data-k="boots" aria-pressed="false">Boots <span>off</span></button>
 <div class="row"><button class="btn" type="button" id="mkall">Dress me</button><button class="btn" type="button" id="mkrnd">Random</button><button class="btn" type="button" id="mkclr">Strip</button><button class="btn" type="button" id="mksave">Save pic</button></div></div></div></div></div>
-<div id="lb" role="dialog" aria-modal="true" aria-label="Post"><button class="btn x" type="button" data-close>Close ✕</button><div class="box"><img id="lbimg" alt=""><div><h3 id="lbt"></h3><p id="lbb"></p><div class="lbn"><button class="btn" type="button" id="lbprev">← Back</button><button class="btn" type="button" id="lbnext">Next post →</button></div><a class="btn" href="https://jackdmen.storenvy.com/" target="_blank" rel="noopener">Visit the shop →</a></div></div></div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Post"><button class="btn x" type="button" data-close>Close ✕</button><div class="box"><div class="lbp"><img id="lbimg" alt=""><img id="lbimg2" alt="" hidden></div><div><h3 id="lbt"></h3><p id="lbb"></p><div class="lbn"><button class="btn" type="button" id="lbprev">← Back</button><button class="btn" type="button" id="lbnext">Next →</button></div><a class="btn" id="lbshop" href="https://jackdmen.storenvy.com/" target="_blank" rel="noopener">Visit the shop →</a></div></div></div>
 <div id="reader" role="dialog" aria-modal="true" aria-label="TUNNEL Supplement #1 preview">
   <div class="rd-top"><b>TUNNEL · Police Issue</b><button class="btn" id="rdclose" type="button">Close ✕</button></div>
   <div class="rd-stage" id="rdstage"><div class="rd-zoom" id="rdzoom"><div class="rd-book" id="rdbook"></div></div></div>
@@ -767,11 +772,26 @@ sp.innerHTML=o})();
 function go(){p.style.backgroundColor=C[i][1];n.textContent=C[i][0];i=(i+1)%C.length}go();
 if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(go,2200)})();
 var w=$('wnzine');if(w)w.addEventListener('click',function(){var a=$('tnopen');if(a)a.click()});
-var gbs=[].slice.call(document.querySelectorAll('.gb')),gi=0;
-function showPost(n){gi=(n+gbs.length)%gbs.length;var b=gbs[gi];$('lbimg').src=b.getAttribute('data-src');$('lbimg').alt=b.querySelector('img').alt;$('lbt').textContent=b.getAttribute('data-t');$('lbb').textContent=b.getAttribute('data-b');lb.classList.add('on');root.classList.add('reading')}
+var gbs=[].slice.call(document.querySelectorAll('.gb')),gi=0,LST=[];
+var PATBG='#2b33ab url(img/bluepat.webp) 0 0/200px auto';
+function postItem(b){return {imgs:[{s:b.getAttribute('data-src'),a:b.querySelector('img').alt}],bg:'',t:b.getAttribute('data-t'),b:b.getAttribute('data-b'),shop:true}}
+function cardItem(c){var im=[].slice.call(c.querySelectorAll('.ci img')).map(function(x){return {s:x.getAttribute('src'),a:x.alt}});
+  var eg=c.classList.contains('eagle'),bg=eg?'':(c.querySelector('.ci img[src*="s-spa"]')?'#92c1f0':(c.querySelector('.ci.dk')?'#04060d':PATBG));
+  var h=c.querySelector('h3'),p=c.querySelector('p'),sm=c.querySelector('small');
+  return {imgs:im,bg:bg,eg:eg,t:(sm?sm.textContent.replace(/\s+/g,' ')+' — ':'')+(h?h.textContent:''),b:p?p.textContent:'',shop:!!c.querySelector('a.btn')}}
+function show(list,n){LST=list;gi=(n+list.length)%list.length;var it=list[gi],a=$('lbimg'),b2=$('lbimg2');
+  a.src=it.imgs[0].s;a.alt=it.imgs[0].a;a.style.background=it.eg?($('egp')?$('egp').style.backgroundColor:'#6b7a2f'):it.bg;
+  $('lbimg').parentNode.classList.toggle('two',!!it.imgs[1]);if(it.imgs[1]){b2.src=it.imgs[1].s;b2.alt=it.imgs[1].a;b2.hidden=false;b2.style.background=it.bg}else{b2.hidden=true}
+  $('lbt').textContent=it.t;$('lbb').textContent=it.b;$('lbshop').style.display=it.shop?'':'none';
+  lb.classList.add('on');root.classList.add('reading')}
+var PI=gbs.map(postItem);
+function showPost(n){show(PI,n)}
 gbs.forEach(function(b,n){b.addEventListener('click',function(){showPost(n)})});
-$('lbnext').addEventListener('click',function(){showPost(gi+1)});$('lbprev').addEventListener('click',function(){showPost(gi-1)});
-document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='ArrowRight')showPost(gi+1);else if(e.key==='ArrowLeft')showPost(gi-1)});
+var cards=[].slice.call(document.querySelectorAll('#wnlist .card')).filter(function(c){return !c.querySelector('#wnzine')}),CI=cards.map(cardItem);
+cards.forEach(function(c,n){var h=c.querySelector('.ci'),t=c.querySelector('h3');[h,t].forEach(function(e){if(!e)return;e.classList.add('clk');e.setAttribute('tabindex','0');e.setAttribute('role','button');
+  e.addEventListener('click',function(){show(CI,n)});e.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();show(CI,n)}})})});
+$('lbnext').addEventListener('click',function(){show(LST,gi+1)});$('lbprev').addEventListener('click',function(){show(LST,gi-1)});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='ArrowRight')show(LST,gi+1);else if(e.key==='ArrowLeft')show(LST,gi-1)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(lb.classList.contains('on')){lb.classList.remove('on');if(!cur&&!$('reader').classList.contains('on'))root.classList.remove('reading')}else if(cur){closeAll()}}});
 // game
 var L=[].slice.call(document.querySelectorAll('#stage .ly')),T=[].slice.call(document.querySelectorAll('.mk .tg'));
