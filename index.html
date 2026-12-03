@@ -500,20 +500,7 @@ document.documentElement.classList.add('gated');
     </div>
   </div>
 
-  <section class="zine" id="zine">
-    <div class="tn-ad">
-      <button class="tn-pic" type="button" id="tnopen" aria-label="Open the TUNNEL Issue One preview"><img src="tunnel/ad.jpg?v=4" alt="Close-up of the TUNNEL Supplement #1 cover: a shirtless cop in a peaked cap"><span>Click to open →</span></button>
-      <div class="tn-txt">
-        <small>Police Issue · Preview · Adults only</small>
-        <h2 class="zt big" style="border:0;padding:0;margin:0">Tunnel <span class="hs">#</span>1</h2>
-        <p>Police Issue. A zine about cop admiration: the uniforms, the belts, the boots and the badge. Flip through the preview.</p>
-        <div class="tn-btns"><button class="btn" type="button" id="tnopen2">Read now 18+</button><a class="btn alt" href="https://jackdmen.storenvy.com/" target="_blank" rel="noopener">Buy here →</a></div>
-      </div>
-    </div>
   
-  <div class="tn-ad t2 yel"><div class="tn-pic"><img src="tunnel/issue2.jpg" alt="Cover of Tunnel Supplement #2, Coach's Playbook, coming soon"><b class="cs2">COMING SOON</b></div>
-    <div class="tn-txt"><small>Coach&rsquo;s Playbook · Coming soon · Adults only</small><h2 class="zt big" style="border:0;padding:0;margin:0">Tunnel <span class="hs">#</span>2</h2><p>Tunnel issue two is on the way. Join the list to hear first.</p><div class="tn-btns"><a class="btn alt" href="#club">Get notified</a></div></div></div>
-</section>
 
   <a class="pat wide" href="https://www.patreon.com/c/Jackdmen" target="_blank" rel="noopener"><img src="ruff3/ad.jpg" alt="" loading="lazy"><span class="pt"><small>More dirt</small><b>RED HOT ART 18+</b></span><i class="p18">18+</i><span class="pb">Join on Patreon →</span></a>
   <section class="zine" id="ruff">
@@ -834,6 +821,20 @@ document.getElementById('sub').addEventListener('submit',function(e){
       </div>
     </div>
   </section></div></div>
+<div class="ov" id="tunov" role="dialog" aria-modal="true" aria-label="Tunnel"><div class="ovh"><b>Tunnel</b><button class="btn" type="button" data-close>Close ✕</button></div><div class="in"><section class="zine">
+    <div class="tn-ad">
+      <button class="tn-pic" type="button" id="tnopen" aria-label="Open the TUNNEL Issue One preview"><img src="tunnel/ad.jpg?v=4" alt="Close-up of the TUNNEL Supplement #1 cover: a shirtless cop in a peaked cap"></button>
+      <div class="tn-txt">
+        <small>Police Issue · Preview · Adults only</small>
+        <h2 class="zt big" style="border:0;padding:0;margin:0">Tunnel <span class="hs">#</span>1</h2>
+        <p>Police Issue. A zine about cop admiration: the uniforms, the belts, the boots and the badge. Flip through the preview.</p>
+        <div class="tn-btns"><button class="btn" type="button" id="tnopen2">Read now 18+</button><a class="btn alt" href="https://jackdmen.storenvy.com/" target="_blank" rel="noopener">Buy here →</a></div>
+      </div>
+    </div>
+  
+  <div class="tn-ad t2 yel"><div class="tn-pic"><img src="tunnel/issue2.jpg" alt="Cover of Tunnel Supplement #2, Coach's Playbook, coming soon"><b class="cs2">COMING SOON</b></div>
+    <div class="tn-txt"><small>Coach&rsquo;s Playbook · Coming soon · Adults only</small><h2 class="zt big" style="border:0;padding:0;margin:0">Tunnel <span class="hs">#</span>2</h2><p>Tunnel issue two is on the way. Join the list to hear first.</p><div class="tn-btns"><a class="btn alt" href="#club">Get notified</a></div></div></div>
+</section></div></div>
 <div class="ov" id="logov" role="dialog" aria-modal="true" aria-label="Captain's Log"><div class="ovh"><b>Captain&rsquo;s Log</b><button class="btn" type="button" data-close>Close ✕</button></div><div class="in">
 <a class="pat wide" href="https://www.patreon.com/c/Jackdmen" target="_blank" rel="noopener"><img src="img/pin-drill.webp" alt="" loading="lazy"><span class="pt"><small>Captain's orders</small><b>JOIN THE PATREON 18+</b></span><i class="p18">18+</i><span class="pb">Join on Patreon →</span></a>
 
@@ -927,7 +928,7 @@ function close(){R.classList.remove('on');if(!document.querySelector('.ov.on'))r
 document.getElementById('tnopen').addEventListener('click',function(){open('tunnel')});
 document.getElementById('tnopen2').addEventListener('click',function(){open('tunnel')});
 [].forEach.call(document.querySelectorAll('[data-book]'),function(a){a.addEventListener('click',function(e){e.preventDefault();open(a.getAttribute('data-book'))})});
-[].forEach.call(document.querySelectorAll('a[href="#zine"]'),function(a){a.addEventListener('click',function(e){e.preventDefault();open('tunnel')})});
+[].forEach.call(document.querySelectorAll('a[href="#zine"]'),function(a){a.addEventListener('click',function(e){e.preventDefault();if(window.openOv)window.openOv('tun')})});
 document.getElementById('rdclose').addEventListener('click',close);
 document.getElementById('rdprev').addEventListener('click',function(){go(-1)});
 document.getElementById('rdnext').addEventListener('click',function(){go(1)});
@@ -971,9 +972,9 @@ window.addEventListener('resize',function(){if(R.classList.contains('on')&&want(
 <script>
 (function(){
 var root=document.documentElement,$=function(i){return document.getElementById(i)};
-var ov={pin:$('pinov'),game:$('gameov'),wn:$('wnov'),daddy:$('daddyov'),log:$('logov'),ruff:$('ruffov'),nov:$('novov')},lb=$('lb'),cur=null,last=null;
+var ov={pin:$('pinov'),game:$('gameov'),wn:$('wnov'),daddy:$('daddyov'),log:$('logov'),ruff:$('ruffov'),tun:$('tunov'),nov:$('novov')},lb=$('lb'),cur=null,last=null;
 function openO(k){closeAll();last=document.activeElement;cur=ov[k];cur.classList.add('on');cur.scrollTop=0;root.classList.add('reading');if(k==='wn'){var v=$('neonv');if(v){v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){})}}}
-window.closeAllOv=function(){closeAll()};
+window.closeAllOv=function(){closeAll()};window.openOv=openO;
 function closeAll(){var rd=$('reader');if(rd)rd.classList.remove('on');var nv=$('neonv');if(nv)nv.pause();for(var k in ov)ov[k].classList.remove('on');lb.classList.remove('on');root.classList.remove('reading');cur=null;dd.classList.remove('open');ddb.setAttribute('aria-expanded','false')}
 var dd=$('dd'),ddb=$('ddb');
 ddb.addEventListener('click',function(e){e.stopPropagation();var o=!dd.classList.contains('open');dd.classList.toggle('open',o);ddb.setAttribute('aria-expanded',o)});
