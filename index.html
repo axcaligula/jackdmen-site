@@ -277,6 +277,11 @@ footer .legal{width:100%;font-size:1rem}
 .mobft .btn{background:var(--tape);color:#04060d}
 @media (max-width:640px){.mobpics{grid-template-columns:1fr}}
 .card .ci.fill{padding:0;background:#92c1f0}.card .ci.fill img{width:100%;height:100%;max-height:none;object-fit:contain}
+.neon{position:relative;max-width:460px;margin:0 auto 1.6rem;border:4px solid var(--black);box-shadow:8px 8px 0 var(--accent);background:#000}
+.neon video{display:block;width:100%;height:auto}
+.neon .btn{position:absolute;right:.6rem;bottom:.6rem;font-size:1rem;padding:.3rem .8rem}
+.wnad .tn-pic img{object-fit:contain;background:#000}
+.ov .wn{margin-top:0}
 </style>
 </head>
 <body>
@@ -340,18 +345,15 @@ document.documentElement.classList.add('gated');
     </div>
   </section>
 
-  <section class="wn" id="whatsnew">
-    <h2>What’s new</h2>
-    <p class="zsub">New stickers, shirts and zines. Everything is at the shop.</p>
-    <div class="cards">
-      <article class="card"><div class="ci"><img src="img/s-new2.webp" alt="JACKDMEN sticker: a cop in a cap and sunglasses with a cigar, tearing his shirt open, above the star logo"></div><div class="ct"><small>New sticker</small><h3>Cop rip</h3><p>Fresh in the shop.</p><a class="btn" href="https://jackdmen.storenvy.com/" target="_blank" rel="noopener">Buy here →</a></div></article>
-      <article class="card"><div class="ci fill"><img src="img/s-spa.webp" alt="Jack's Men's Spa Services shirt design: a man with his head back and liquid dripping down his face, Facials by appointment"></div><div class="ct"><small>New shirt</small><h3>Jack&rsquo;s Men&rsquo;s Spa</h3><p>Facials by appointment. Available now.</p><a class="btn" href="https://jackdmen.storenvy.com/" target="_blank" rel="noopener">Buy here →</a></div></article>
-      <article class="card wide"><div class="ci"><img src="img/s-eagle.webp" alt="Red outline drawing of a cop with eagle wings"></div><div class="ct"><small>New sticker</small><h3>Eagle cop</h3><p>Fresh in the shop.</p><a class="btn" href="https://jackdmen.storenvy.com/" target="_blank" rel="noopener">Buy here →</a></div></article>
-      <article class="card"><div class="ci"><img src="img/s-redstar.webp" alt="JACKDMEN sticker: a leather man in a cap and harness"></div><div class="ct"><small>Sticker</small><h3>JACKDMEN</h3><p>Cap, harness and the star.</p><a class="btn" href="https://jackdmen.storenvy.com/" target="_blank" rel="noopener">Buy here →</a></div></article>
-      <article class="card"><div class="ci"><img src="img/s-gold.webp" alt="Gold star JACKDMEN sticker"></div><div class="ct"><small>Sticker</small><h3>Gold star</h3><p>For the gold star gays.</p><a class="btn" href="https://jackdmen.storenvy.com/" target="_blank" rel="noopener">Buy here →</a></div></article>
-      <article class="card"><div class="ci"><img src="img/s-silver.webp" alt="Silver star JACKDMEN sticker"></div><div class="ct"><small>Sticker</small><h3>Silver star</h3><p>Same star, silver shine.</p><a class="btn" href="https://jackdmen.storenvy.com/" target="_blank" rel="noopener">Buy here →</a></div></article>
-      <article class="card wide"><div class="ci dk"><div class="pair"><img src="img/s-ropeshirt.webp" alt="Rope shirt design: yellow roped figure on black"><img src="img/s-rope.webp" alt="Matching rope sticker"></div></div><div class="ct"><small>Shirt + sticker</small><h3>Rope set</h3><p>The rope shirt and its matching sticker. Better together.</p><a class="btn" href="https://jackdmen.storenvy.com/" target="_blank" rel="noopener">Buy here →</a></div></article>
-      <article class="card"><div class="ci dk"><img src="tunnel/ad.jpg?v=4" alt="TUNNEL Supplement 1 cover close-up"></div><div class="ct"><small>Zine</small><h3>Tunnel #1</h3><p>Police Issue. Flip the preview.</p><button class="btn" type="button" id="wnzine">Preview</button></div></article>
+  <section class="zine" id="whatsnew">
+    <div class="tn-ad wnad">
+      <button class="tn-pic" type="button" data-open="wn" aria-label="Open What&rsquo;s New"><img src="img/drinkup.jpg" alt="Neon drawing of a leather man in a jean jacket raising a beer, with the words Drink Up"><span>Click to open &rarr;</span></button>
+      <div class="tn-txt">
+        <small>New stickers · shirts · zines</small>
+        <h2 class="zt big" style="border:0;padding:0;margin:0">What&rsquo;s New</h2>
+        <p>Everything fresh from the shop, all in one place. Drink up.</p>
+        <div class="tn-btns"><button class="btn" type="button" data-open="wn">See what&rsquo;s new</button><a class="btn alt" href="https://jackdmen.storenvy.com/" target="_blank" rel="noopener">Shop →</a></div>
+      </div>
     </div>
   </section>
 
@@ -629,6 +631,22 @@ document.getElementById('sub').addEventListener('submit',function(e){
   m.textContent=/^\S+@\S+\.\S+$/.test(v)?'You’re in.':'Enter a valid email address.';
 });
 </script>
+<div class="ov" id="wnov" role="dialog" aria-modal="true" aria-label="What's New"><div class="ovh"><b>What&rsquo;s New</b><button class="btn" type="button" data-close>Close ✕</button></div><div class="in">
+<div class="neon"><video id="neonv" src="img/drinkup.mp4" poster="img/drinkup.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Neon animation of a leather man raising a beer: Drink up"></video><button class="btn" type="button" id="neonsnd">Sound off</button></div>
+<section class="wn" id="wnlist">
+    <h2>What’s new</h2>
+    <p class="zsub">New stickers, shirts and zines. Everything is at the shop.</p>
+    <div class="cards">
+      <article class="card"><div class="ci"><img src="img/s-new2.webp" alt="JACKDMEN sticker: a cop in a cap and sunglasses with a cigar, tearing his shirt open, above the star logo"></div><div class="ct"><small>New sticker</small><h3>Cop rip</h3><p>Fresh in the shop.</p><a class="btn" href="https://jackdmen.storenvy.com/" target="_blank" rel="noopener">Buy here →</a></div></article>
+      <article class="card"><div class="ci fill"><img src="img/s-spa.webp" alt="Jack's Men's Spa Services shirt design: a man with his head back and liquid dripping down his face, Facials by appointment"></div><div class="ct"><small>New shirt</small><h3>Jack&rsquo;s Men&rsquo;s Spa</h3><p>Facials by appointment. Available now.</p><a class="btn" href="https://jackdmen.storenvy.com/" target="_blank" rel="noopener">Buy here →</a></div></article>
+      <article class="card wide"><div class="ci"><img src="img/s-eagle.webp" alt="Red outline drawing of a cop with eagle wings"></div><div class="ct"><small>New sticker</small><h3>Eagle cop</h3><p>Fresh in the shop.</p><a class="btn" href="https://jackdmen.storenvy.com/" target="_blank" rel="noopener">Buy here →</a></div></article>
+      <article class="card"><div class="ci"><img src="img/s-redstar.webp" alt="JACKDMEN sticker: a leather man in a cap and harness"></div><div class="ct"><small>Sticker</small><h3>JACKDMEN</h3><p>Cap, harness and the star.</p><a class="btn" href="https://jackdmen.storenvy.com/" target="_blank" rel="noopener">Buy here →</a></div></article>
+      <article class="card"><div class="ci"><img src="img/s-gold.webp" alt="Gold star JACKDMEN sticker"></div><div class="ct"><small>Sticker</small><h3>Gold star</h3><p>For the gold star gays.</p><a class="btn" href="https://jackdmen.storenvy.com/" target="_blank" rel="noopener">Buy here →</a></div></article>
+      <article class="card"><div class="ci"><img src="img/s-silver.webp" alt="Silver star JACKDMEN sticker"></div><div class="ct"><small>Sticker</small><h3>Silver star</h3><p>Same star, silver shine.</p><a class="btn" href="https://jackdmen.storenvy.com/" target="_blank" rel="noopener">Buy here →</a></div></article>
+      <article class="card wide"><div class="ci dk"><div class="pair"><img src="img/s-ropeshirt.webp" alt="Rope shirt design: yellow roped figure on black"><img src="img/s-rope.webp" alt="Matching rope sticker"></div></div><div class="ct"><small>Shirt + sticker</small><h3>Rope set</h3><p>The rope shirt and its matching sticker. Better together.</p><a class="btn" href="https://jackdmen.storenvy.com/" target="_blank" rel="noopener">Buy here →</a></div></article>
+      <article class="card"><div class="ci dk"><img src="tunnel/ad.jpg?v=4" alt="TUNNEL Supplement 1 cover close-up"></div><div class="ct"><small>Zine</small><h3>Tunnel #1</h3><p>Police Issue. Flip the preview.</p><button class="btn" type="button" id="wnzine">Preview</button></div></article>
+    </div>
+  </section></div></div>
 <div class="ov" id="pinov" role="dialog" aria-modal="true" aria-label="Pin-ups"><div class="ovh"><b>Pin-Ups</b><button class="btn" type="button" data-close>Close ✕</button></div><div class="in"><p class="lead">Tap a pin-up to see it big.</p><div class="pins">
 <figure class="g"><button class="gb" type="button" data-t="Drill sergeant" data-b="Pin-up 01. Yes sir." data-src="img/pin-drill.webp"><img class="pic" src="img/pin-drill.webp" alt="Pin-up: a drill sergeant saluting in a campaign hat" loading="lazy"><span class="tag">Tap</span></button><figcaption>Drill sergeant</figcaption></figure>
 <div class="soon">Pin-up 02<br>coming soon</div><div class="soon">Pin-up 03<br>coming soon</div></div></div></div>
@@ -669,7 +687,7 @@ function z(){var L=[].slice.call(bk.children),n=L.length;
 function go(d){i=Math.max(0,Math.min(max(),i+d));z();if(typeof lens!=='undefined')lens.style.display='none'}
 function want(){return 'two'}
 function open(k){CUR=BKS[typeof k==='string'?k:'tunnel'];P=CUR.P;R.style.setProperty('--ar',CUR.ar);R.setAttribute('aria-label',CUR.n);document.querySelector('.rd-top b').textContent=CUR.t;document.getElementById('rdnote').hidden=CUR!==BKS.ruff;last=document.activeElement;i=0;build(want());R.classList.add('on');root.classList.add('reading');document.getElementById('rdclose').focus()}
-function close(){R.classList.remove('on');root.classList.remove('reading');if(last&&last.focus)last.focus()}
+function close(){R.classList.remove('on');if(!document.querySelector('.ov.on'))root.classList.remove('reading');if(last&&last.focus)last.focus()}
 document.getElementById('tnopen').addEventListener('click',function(){open('tunnel')});
 document.getElementById('tnopen2').addEventListener('click',function(){open('tunnel')});
 [].forEach.call(document.querySelectorAll('[data-book]'),function(a){a.addEventListener('click',function(e){e.preventDefault();open(a.getAttribute('data-book'))})});
@@ -717,14 +735,16 @@ window.addEventListener('resize',function(){if(R.classList.contains('on')&&want(
 <script>
 (function(){
 var root=document.documentElement,$=function(i){return document.getElementById(i)};
-var ov={pin:$('pinov'),game:$('gameov')},lb=$('lb'),cur=null,last=null;
-function openO(k){closeAll();last=document.activeElement;cur=ov[k];cur.classList.add('on');cur.scrollTop=0;root.classList.add('reading')}
-function closeAll(){for(var k in ov)ov[k].classList.remove('on');lb.classList.remove('on');root.classList.remove('reading');cur=null;dd.classList.remove('open');ddb.setAttribute('aria-expanded','false')}
+var ov={pin:$('pinov'),game:$('gameov'),wn:$('wnov')},lb=$('lb'),cur=null,last=null;
+function openO(k){closeAll();last=document.activeElement;cur=ov[k];cur.classList.add('on');cur.scrollTop=0;root.classList.add('reading');if(k==='wn'){var v=$('neonv');if(v){v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){})}}}
+function closeAll(){var nv=$('neonv');if(nv)nv.pause();for(var k in ov)ov[k].classList.remove('on');lb.classList.remove('on');root.classList.remove('reading');cur=null;dd.classList.remove('open');ddb.setAttribute('aria-expanded','false')}
 var dd=$('dd'),ddb=$('ddb');
 ddb.addEventListener('click',function(e){e.stopPropagation();var o=!dd.classList.contains('open');dd.classList.toggle('open',o);ddb.setAttribute('aria-expanded',o)});
 document.addEventListener('click',function(e){if(!dd.contains(e.target)){dd.classList.remove('open');ddb.setAttribute('aria-expanded','false')}});
 [].forEach.call(document.querySelectorAll('[data-open]'),function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-open');dd.classList.remove('open');openO(k)})});
 [].forEach.call(document.querySelectorAll('[data-close]'),function(b){b.addEventListener('click',function(){if(lb.classList.contains('on')){lb.classList.remove('on');if(!cur)root.classList.remove('reading')}else{closeAll();if(last&&last.focus)last.focus()}})});
+[].forEach.call(document.querySelectorAll('a[href="#whatsnew"]'),function(a){a.addEventListener('click',function(e){e.preventDefault();openO('wn')})});
+var ns=$('neonsnd');if(ns)ns.addEventListener('click',function(){var v=$('neonv');v.muted=!v.muted;ns.textContent=v.muted?'Sound off':'Sound on';if(!v.muted)v.play()});
 var w=$('wnzine');if(w)w.addEventListener('click',function(){var a=$('tnopen');if(a)a.click()});
 var gbs=[].slice.call(document.querySelectorAll('.gb')),gi=0;
 function showPost(n){gi=(n+gbs.length)%gbs.length;var b=gbs[gi];$('lbimg').src=b.getAttribute('data-src');$('lbimg').alt=b.querySelector('img').alt;$('lbt').textContent=b.getAttribute('data-t');$('lbb').textContent=b.getAttribute('data-b');lb.classList.add('on');root.classList.add('reading')}
