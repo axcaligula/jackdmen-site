@@ -309,6 +309,21 @@ footer .legal{width:100%;font-size:1rem}
 .lp .lpic{display:block;width:100%;height:auto}
 .lp p{margin:0;padding:.9rem;font-size:1.2rem;line-height:1.35}
 .lp p b{font-weight:400;text-transform:uppercase;color:var(--tape);margin-right:.4rem}
+.dad{margin:3rem 0;text-align:center}
+.dadbtn{display:inline-flex;flex-direction:column;align-items:center;gap:.6rem;background:#04060d;border:4px solid var(--black);box-shadow:8px 8px 0 var(--accent);padding:1.4rem 2rem 1rem;cursor:pointer;max-width:100%}
+.dadbtn img{width:min(520px,80vw);height:auto;display:block;filter:drop-shadow(0 0 14px rgba(255,40,0,.45));transition:transform .2s}
+.dadbtn:hover img,.dadbtn:focus-visible img{transform:scale(1.04)}
+.dadsub{font-size:1.15rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.dadin{text-align:center;display:flex;flex-direction:column;align-items:center;gap:1rem;padding-top:1rem}
+.dadlogo{width:min(560px,86vw);height:auto;filter:drop-shadow(0 0 18px rgba(255,40,0,.5))}
+.dadh{margin:0;font-weight:400;font-size:clamp(2.4rem,8vw,5rem);text-transform:uppercase;color:#ff2a00;text-shadow:4px 4px 0 #000;line-height:1}
+.dadp{margin:0;font-size:1.3rem;color:var(--muted)}
+.dadd{margin:0;font-size:1.2rem;color:var(--tape);text-transform:uppercase;letter-spacing:.1em}
+.cd{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center}
+.cd div{background:#0a1021;border:4px solid var(--black);box-shadow:4px 4px 0 #ff2a00;min-width:4.2rem;padding:.5rem .6rem}
+.cd b{display:block;font-weight:400;font-size:clamp(2.4rem,9vw,4.2rem);line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.cd span{font-size:1rem;text-transform:uppercase;color:var(--muted);letter-spacing:.1em}
+html.reading .bar{position:fixed;top:0;left:0;right:0}
 </style>
 </head>
 <body>
@@ -371,6 +386,10 @@ document.documentElement.classList.add('gated');
       <p>Hard hats on. We’re building something mean. Check back soon.</p>
       <a class="btn" href="#club">Get notified</a>
     </div>
+  </section>
+
+  <section class="dad" id="daddy">
+    <button type="button" class="dadbtn" data-open="daddy" aria-label="Daddy is coming. Open the countdown"><img src="img/daddy.webp" alt="daddy, in red gothic letters with an anarchy A as the second letter"><span class="dadsub">Something is coming &middot; Tap</span></button>
   </section>
 
   <section class="zine" id="whatsnew">
@@ -690,6 +709,14 @@ document.getElementById('sub').addEventListener('submit',function(e){
 <img class="lpic" src="img/log-lockers.webp" alt="Flat illustration of a locker room: yellow lockers, checkered green floor, a bust on a column, a Man Power bodybuilder poster and a doorway marked Showers" loading="lazy">
 <p><b>jackdmen</b> Locker room background for the next animation. Lockers on the left, showers on the right, and the Man Power poster watching over everything. Who walks in first?</p></article>
 </div></div></div>
+<div class="ov" id="daddyov" role="dialog" aria-modal="true" aria-label="Daddy is coming"><div class="ovh"><b>Daddy</b><button class="btn" type="button" data-close>Close ✕</button></div><div class="in dadin">
+<img class="dadlogo" src="img/daddy.webp" alt="daddy">
+<h2 class="dadh">Daddy is coming</h2>
+<p class="dadp">The daddy campaign drops on the first day of summer.</p>
+<div class="cd" id="cd" role="timer" aria-live="off"><div><b id="cdd">--</b><span>days</span></div><div><b id="cdh">--</b><span>hours</span></div><div><b id="cdm">--</b><span>min</span></div><div><b id="cds">--</b><span>sec</span></div></div>
+<p class="dadd">June 21, 2027</p>
+<a class="btn" href="#club" data-close-go>Get notified</a>
+</div></div>
 <div class="ov" id="pinov" role="dialog" aria-modal="true" aria-label="Pin-ups"><div class="ovh"><b>Pin-Ups</b><button class="btn" type="button" data-close>Close ✕</button></div><div class="in"><p class="lead">Tap a pin-up to see it big.</p><div class="pins">
 <figure class="g"><button class="gb" type="button" data-t="Drill sergeant" data-b="Pin-up 01. Yes sir." data-src="img/pin-drill.webp"><img class="pic" src="img/pin-drill.webp" alt="Pin-up: a drill sergeant saluting in a campaign hat" loading="lazy"><span class="tag">Tap</span></button><figcaption>Drill sergeant</figcaption></figure>
 <figure class="g"><button class="gb" type="button" data-t="Coach" data-b="Pin-up 02. Whistle, jock and tube socks." data-src="img/pin-coach.webp"><img class="pic" src="img/pin-coach.webp" alt="Pin-up: a muscular hairy coach in a yellow COACH crop top, ball cap and whistle, adjusting a white jock strap, red sneakers and yellow tube socks" loading="lazy"><span class="tag">Tap</span></button><figcaption>Coach</figcaption></figure>
@@ -780,7 +807,7 @@ window.addEventListener('resize',function(){if(R.classList.contains('on')&&want(
 <script>
 (function(){
 var root=document.documentElement,$=function(i){return document.getElementById(i)};
-var ov={pin:$('pinov'),game:$('gameov'),wn:$('wnov'),log:$('logov')},lb=$('lb'),cur=null,last=null;
+var ov={pin:$('pinov'),game:$('gameov'),wn:$('wnov'),daddy:$('daddyov'),log:$('logov')},lb=$('lb'),cur=null,last=null;
 function openO(k){closeAll();last=document.activeElement;cur=ov[k];cur.classList.add('on');cur.scrollTop=0;root.classList.add('reading');if(k==='wn'){var v=$('neonv');if(v){v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){})}}}
 window.closeAllOv=function(){closeAll()};
 function closeAll(){var rd=$('reader');if(rd)rd.classList.remove('on');var nv=$('neonv');if(nv)nv.pause();for(var k in ov)ov[k].classList.remove('on');lb.classList.remove('on');root.classList.remove('reading');cur=null;dd.classList.remove('open');ddb.setAttribute('aria-expanded','false')}
@@ -800,6 +827,10 @@ function go(){p.style.backgroundColor=C[i][1];n.textContent=C[i][0];i=(i+1)%C.le
 if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(go,2200)})();
 (function(){var bar=document.querySelector('.bar');function m(){document.documentElement.style.setProperty('--barh',bar.offsetHeight+'px')}m();window.addEventListener('resize',m);if(window.ResizeObserver)new ResizeObserver(m).observe(bar);
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.bar nav a, .bar .logo');if(a&&(document.querySelector('.ov.on')||$('reader').classList.contains('on'))){closeAll()}},true)})();
+(function(){var T=new Date('2027-06-21T00:00:00-04:00').getTime(),el={d:$('cdd'),h:$('cdh'),m:$('cdm'),s:$('cds')};function p(n){return n<10?'0'+n:''+n}
+function tick(){var d=T-Date.now();if(d<0)d=0;var x=Math.floor(d/1000);el.d.textContent=Math.floor(x/86400);el.h.textContent=p(Math.floor(x%86400/3600));el.m.textContent=p(Math.floor(x%3600/60));el.s.textContent=p(x%60)}
+tick();setInterval(tick,1000);
+var g=document.querySelector('[data-close-go]');if(g)g.addEventListener('click',function(e){e.preventDefault();closeAll();var c=$('club');if(c)c.scrollIntoView()})})();
 var w=$('wnzine');if(w)w.addEventListener('click',function(){var a=$('tnopen');if(a)a.click()});
 var gbs=[].slice.call(document.querySelectorAll('.gb')),gi=0,LST=[];
 var PATBG='#2b33ab url(img/bluepat.webp) 0 0/200px auto';
