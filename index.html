@@ -261,6 +261,21 @@ footer .legal{width:100%;font-size:1rem}
 .cf .btn{justify-self:start;background:var(--accent);color:#fff}.cf .btn:hover{background:var(--tape);color:var(--black)}
 .cf .msg{font-size:1.2rem;min-height:1.4rem;color:var(--tape)}
 @media (max-width:560px){.cfr{grid-template-columns:1fr}}
+.mob{border:4px solid var(--black);box-shadow:8px 8px 0 var(--black);background:#2b33ab url(img/bluepat.webp?v=1) 0 0/300px auto;padding:1.4rem;margin:0 0 2rem;display:grid;gap:1.2rem}
+.mobtag{display:inline-block;background:var(--tape);color:#04060d;text-transform:uppercase;font-size:1.05rem;letter-spacing:.08em;padding:.25rem .7rem;border:3px solid var(--black)}
+.mob h3{margin:.6rem 0 .4rem;font-weight:400;font-size:clamp(2.6rem,8vw,5rem);line-height:.95;text-transform:uppercase;color:#fff;text-shadow:4px 4px 0 var(--black)}
+.mob h3 b{font-weight:400;color:var(--tape)}
+.mob p{margin:0;font-size:1.3rem;color:#e6ecff;max-width:46ch}
+.mobpics{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.mobpics figure{margin:0;border:4px solid var(--black);background:var(--black);overflow:hidden}
+.mobpics .gb{position:relative;overflow:hidden}
+.mobpics .pic{aspect-ratio:2576/1991;object-fit:cover;border:0;width:100%;display:block}
+.cs3{position:absolute;top:38px;left:-74px;width:270px;text-align:center;background:var(--tape);color:#04060d;font-style:italic;font-size:1.05rem;letter-spacing:.06em;padding:.2rem 0;transform:rotate(-45deg);border-top:3px solid #04060d;border-bottom:3px solid #04060d;box-shadow:0 3px 0 rgba(0,0,0,.4);pointer-events:none}
+.mobft{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.store{display:inline-flex;flex-direction:column;background:#04060d;color:#fff;border:2px solid #8da2d0;border-radius:10px;padding:.35rem 1rem;font-size:1.3rem;line-height:1.05;opacity:.9}
+.store small{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#8da2d0}
+.mobft .btn{background:var(--tape);color:#04060d}
+@media (max-width:640px){.mobpics{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -349,6 +364,16 @@ document.documentElement.classList.add('gated');
   <section class="gallery" id="soon">
     <h2>Coming soon</h2>
     <p class="zsub">Sneak peeks of what&rsquo;s next. Tap one.</p>
+    <article class="mob" aria-label="JACKDMEN Mobile, coming soon">
+      <div class="mobhd"><span class="mobtag">Coming soon · iPhone &amp; Android · 18+</span>
+        <h3>JACKDMEN <b>Mobile</b></h3>
+        <p>Walk into the bar, take on quests and design your dream leatherman. The JACKDMEN game, built for your phone.</p></div>
+      <div class="mobpics">
+        <figure><button class="gb" type="button" data-t="JACKDMEN Mobile: the bar" data-b="Walk the bar, talk to the regulars and pick up quests. Coming soon to iPhone and Android." data-src="img/mobile-1.jpg"><img class="pic" src="img/mobile-1.jpg" alt="JACKDMEN Mobile game screen: a leather man in a cap and harness in a bar with a jukebox, pool table and dancer on a stage"><span class="cs3">COMING SOON</span></button></figure>
+        <figure><button class="gb" type="button" data-t="Design your dream leatherman" data-b="Build him your way with the sliders. Coming soon to iPhone and Android." data-src="img/mobile-2.jpg"><img class="pic" src="img/mobile-2.jpg" alt="JACKDMEN Mobile character screen with sliders to design a leatherman"><span class="cs3">COMING SOON</span></button></figure>
+      </div>
+      <div class="mobft"><span class="store" aria-label="App Store, coming soon"><small>Coming soon to the</small>App Store</span><span class="store" aria-label="Google Play, coming soon"><small>Coming soon to</small>Google Play</span><a class="btn" href="#club">Get notified</a></div>
+    </article>
     <div class="gal">
       <figure class="g big"><button class="gb" type="button" data-t="Playboy cowboy" data-b="William Holden as a playboy cowboy. So hot, so cool, and he knows it." data-src="img/p-cowboy.webp"><img class="pic" src="img/p-cowboy.webp" alt="Pencil drawing of a masked cowboy in a wide-brim hat looking over his shoulder"><span class="tag">Tap</span></button><figcaption>Playboy cowboy</figcaption></figure>
       <figure class="g"><button class="gb" type="button" data-t="Diamond plate" data-b="Leather man on diamond plate. Drawn just for fun. Might use him again." data-src="img/p-plate.webp"><img class="pic" src="img/p-plate.webp" alt="Leather man standing on diamond plate" loading="lazy"><span class="tag">Tap</span></button><figcaption>Diamond plate</figcaption></figure>
