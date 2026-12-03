@@ -244,6 +244,7 @@ footer .legal{width:100%;font-size:1rem}
 .t2 .cs2{display:block;bottom:auto;height:auto;width:auto;font-weight:400;color:#04060d;margin:0}.t2{margin-top:2rem}.t2 .tn-pic{position:relative;display:block;overflow:hidden;padding:0;border:0;background:none}.t2 img{display:block;width:100%;filter:brightness(.8)}
 .ig .zsub a{color:var(--tape)}.igph{display:flex;flex-direction:column;align-items:flex-start;gap:1rem;padding:2rem;border:4px solid var(--black);background:#2b33ab url(img/bluepat.webp) 0 0/300px auto;box-shadow:8px 8px 0 var(--black)}.igph b{font-weight:400;font-size:clamp(1.8rem,5vw,3rem);text-transform:uppercase;background:var(--black);padding:.2rem .7rem}
 .rh{background:#e0463a}.rh .tn-pic img{object-fit:cover}
+.rd-note{margin:0;font-size:1.05rem;color:var(--muted);text-align:center;max-width:46ch}.rd-note[hidden]{display:none}.rhnote{font-size:1rem!important;opacity:.85}
 </style>
 </head>
 <body>
@@ -373,7 +374,7 @@ document.documentElement.classList.add('gated');
       <div class="tn-txt">
         <small>Supplement #1 · Adults only</small>
         <h2 class="zt" style="border:0;padding:0;margin:0">Ruff Haus<br>Issue One</h2>
-        <p>Comics, fake ads, phone-line filth and dirty stories. Flip through the preview.</p>
+        <p>Comics, fake ads, phone-line filth and dirty stories. Flip through the preview.</p><p class="rhnote">Drawn and published on Lexington Ave, Manhattan, in 2013. Released at the NYC Comics Festival.</p>
         <div class="tn-btns"><button class="btn" type="button" data-book="ruff">Open the book</button><a class="btn alt" href="https://jackdmen.storenvy.com/" target="_blank" rel="noopener">Buy here →</a></div>
       </div>
     </div>
@@ -589,6 +590,7 @@ document.getElementById('sub').addEventListener('submit',function(e){
   <div class="rd-top"><b>TUNNEL · Police Issue</b><button class="btn" id="rdclose" type="button">Close ✕</button></div>
   <div class="rd-stage" id="rdstage"><div class="rd-zoom" id="rdzoom"><div class="rd-book" id="rdbook"></div></div></div>
   <div class="rd-bar"><button class="btn" id="rdprev" type="button" aria-label="Previous page">← Back</button><span id="rdcount" aria-live="polite">Cover</span><button class="btn" id="rdnext" type="button" aria-label="Next page">Next →</button><a class="btn alt" style="background:#2f56d9;color:#fff" href="https://jackdmen.storenvy.com/" target="_blank" rel="noopener">Buy here →</a></div>
+  <p class="rd-note" id="rdnote" hidden>Drawn and published on Lexington Ave, Manhattan, in 2013. Released at the NYC Comics Festival.</p>
 <script>
 (function(){
 var R=document.getElementById('reader'),st=document.getElementById('rdstage'),bk=document.getElementById('rdbook'),cnt=document.getElementById('rdcount');
@@ -609,7 +611,7 @@ function z(){var L=[].slice.call(bk.children),n=L.length;
   else{bk.style.transform='none';cnt.textContent=i===0?'Cover':'Page '+(i+1)+' / '+P}}
 function go(d){i=Math.max(0,Math.min(max(),i+d));z()}
 function want(){return 'two'}
-function open(k){CUR=BKS[typeof k==='string'?k:'tunnel'];P=CUR.P;R.style.setProperty('--ar',CUR.ar);R.setAttribute('aria-label',CUR.n);document.querySelector('.rd-top b').textContent=CUR.t;last=document.activeElement;i=0;build(want());R.classList.add('on');root.classList.add('reading');document.getElementById('rdclose').focus()}
+function open(k){CUR=BKS[typeof k==='string'?k:'tunnel'];P=CUR.P;R.style.setProperty('--ar',CUR.ar);R.setAttribute('aria-label',CUR.n);document.querySelector('.rd-top b').textContent=CUR.t;document.getElementById('rdnote').hidden=CUR!==BKS.ruff;last=document.activeElement;i=0;build(want());R.classList.add('on');root.classList.add('reading');document.getElementById('rdclose').focus()}
 function close(){R.classList.remove('on');root.classList.remove('reading');if(last&&last.focus)last.focus()}
 document.getElementById('tnopen').addEventListener('click',function(){open('tunnel')});
 document.getElementById('tnopen2').addEventListener('click',function(){open('tunnel')});
