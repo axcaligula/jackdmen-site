@@ -282,6 +282,9 @@ footer .legal{width:100%;font-size:1rem}
 .neon .btn{position:absolute;right:.6rem;bottom:.6rem;font-size:1rem;padding:.3rem .8rem}
 .wnad .tn-pic img{object-fit:contain;background:#000}
 .ov .wn{margin-top:0}
+.egp{height:100%;aspect-ratio:1/1;background:#6b7a2f;transition:background-color .9s ease;border:3px solid #000}
+.egp img{width:100%;height:100%;display:block;object-fit:contain}
+.card.eagle .ci{padding:.8rem}
 </style>
 </head>
 <body>
@@ -637,6 +640,7 @@ document.getElementById('sub').addEventListener('submit',function(e){
     <h2>What’s new</h2>
     <p class="zsub">New stickers, shirts and zines. Everything is at the shop.</p>
     <div class="cards">
+      <article class="card wide eagle"><div class="ci dk"><div class="egp" id="egp"><img src="img/eagle-art.webp" alt="Eagle shirt design: three rows of hanging tires above the Eagle logo"></div></div><div class="ct"><small>Shirt · <span id="egname">Olive</span></small><h3>Eagle shirt</h3><p>Designed for the Eagle. Comes in olive, orange, red and royal blue. Contact Eagle for more questions.</p></div></article>
       <article class="card"><div class="ci"><img src="img/s-new2.webp" alt="JACKDMEN sticker: a cop in a cap and sunglasses with a cigar, tearing his shirt open, above the star logo"></div><div class="ct"><small>New sticker</small><h3>Cop rip</h3><p>Fresh in the shop.</p><a class="btn" href="https://jackdmen.storenvy.com/" target="_blank" rel="noopener">Buy here →</a></div></article>
       <article class="card"><div class="ci fill"><img src="img/s-spa.webp" alt="Jack's Men's Spa Services shirt design: a man with his head back and liquid dripping down his face, Facials by appointment"></div><div class="ct"><small>New shirt</small><h3>Jack&rsquo;s Men&rsquo;s Spa</h3><p>Facials by appointment. Available now.</p><a class="btn" href="https://jackdmen.storenvy.com/" target="_blank" rel="noopener">Buy here →</a></div></article>
       <article class="card wide"><div class="ci"><img src="img/s-eagle.webp" alt="Red outline drawing of a cop with eagle wings"></div><div class="ct"><small>New sticker</small><h3>Eagle cop</h3><p>Fresh in the shop.</p><a class="btn" href="https://jackdmen.storenvy.com/" target="_blank" rel="noopener">Buy here →</a></div></article>
@@ -649,7 +653,9 @@ document.getElementById('sub').addEventListener('submit',function(e){
   </section></div></div>
 <div class="ov" id="pinov" role="dialog" aria-modal="true" aria-label="Pin-ups"><div class="ovh"><b>Pin-Ups</b><button class="btn" type="button" data-close>Close ✕</button></div><div class="in"><p class="lead">Tap a pin-up to see it big.</p><div class="pins">
 <figure class="g"><button class="gb" type="button" data-t="Drill sergeant" data-b="Pin-up 01. Yes sir." data-src="img/pin-drill.webp"><img class="pic" src="img/pin-drill.webp" alt="Pin-up: a drill sergeant saluting in a campaign hat" loading="lazy"><span class="tag">Tap</span></button><figcaption>Drill sergeant</figcaption></figure>
-<div class="soon">Pin-up 02<br>coming soon</div><div class="soon">Pin-up 03<br>coming soon</div></div></div></div>
+<figure class="g"><button class="gb" type="button" data-t="Coach" data-b="Pin-up 02. Whistle, jock and tube socks." data-src="img/pin-coach.webp"><img class="pic" src="img/pin-coach.webp" alt="Pin-up: a muscular hairy coach in a yellow COACH crop top, ball cap and whistle, adjusting a white jock strap, red sneakers and yellow tube socks" loading="lazy"><span class="tag">Tap</span></button><figcaption>Coach</figcaption></figure>
+<figure class="g"><button class="gb" type="button" data-t="Bench day" data-b="Pin-up 03. Silver daddy, dumbbell and a glare over the shoulder." data-src="img/pin-bench.webp"><img class="pic" src="img/pin-bench.webp" alt="Pin-up: a white-haired bearded muscle man on a gym bench curling a dumbbell in a green JACKDMEN tank top, looking back over his shoulder" loading="lazy"><span class="tag">Tap</span></button><figcaption>Bench day</figcaption></figure>
+<div class="soon">Pin-up 04<br>coming soon</div></div></div></div>
 <div class="ov" id="gameov" role="dialog" aria-modal="true" aria-label="Make your leather man"><div class="ovh"><b>Make your leather man</b><button class="btn" type="button" data-close>Close ✕</button></div><div class="in"><p class="lead">Tap a piece to put it on or take it off.</p>
 <div class="mk"><div class="stage" id="stage"><img src="game/base.webp" alt="" id="mkbase"><img class="ly" data-k="boots" src="game/boots.webp" alt=""><img class="ly" data-k="jock" src="game/jock.webp" alt=""><img class="ly" data-k="harness" src="game/harness.webp" alt=""><img class="ly" data-k="arms" src="game/arms.webp" alt=""><img class="ly" data-k="cuffs" src="game/cuffs.webp" alt=""><img class="ly" data-k="hood" src="game/hood.webp" alt=""></div>
 <div class="ctl"><h3>Gear</h3>
@@ -745,6 +751,9 @@ document.addEventListener('click',function(e){if(!dd.contains(e.target)){dd.clas
 [].forEach.call(document.querySelectorAll('[data-close]'),function(b){b.addEventListener('click',function(){if(lb.classList.contains('on')){lb.classList.remove('on');if(!cur)root.classList.remove('reading')}else{closeAll();if(last&&last.focus)last.focus()}})});
 [].forEach.call(document.querySelectorAll('a[href="#whatsnew"]'),function(a){a.addEventListener('click',function(e){e.preventDefault();openO('wn')})});
 var ns=$('neonsnd');if(ns)ns.addEventListener('click',function(){var v=$('neonv');v.muted=!v.muted;ns.textContent=v.muted?'Sound off':'Sound on';if(!v.muted)v.play()});
+(function(){var p=$('egp'),n=$('egname');if(!p)return;var C=[['Olive','#6b7a2f'],['Orange','#e8731a'],['Red','#c4161c'],['Royal blue','#2b3fb5']],i=0;
+function go(){p.style.backgroundColor=C[i][1];n.textContent=C[i][0];i=(i+1)%C.length}go();
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(go,2200)})();
 var w=$('wnzine');if(w)w.addEventListener('click',function(){var a=$('tnopen');if(a)a.click()});
 var gbs=[].slice.call(document.querySelectorAll('.gb')),gi=0;
 function showPost(n){gi=(n+gbs.length)%gbs.length;var b=gbs[gi];$('lbimg').src=b.getAttribute('data-src');$('lbimg').alt=b.querySelector('img').alt;$('lbt').textContent=b.getAttribute('data-t');$('lbb').textContent=b.getAttribute('data-b');lb.classList.add('on');root.classList.add('reading')}
