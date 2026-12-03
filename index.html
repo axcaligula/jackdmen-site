@@ -310,8 +310,13 @@ footer .legal{width:100%;font-size:1rem}
 .lp p{margin:0;padding:.9rem;font-size:1.2rem;line-height:1.35}
 .lp p b{font-weight:400;text-transform:uppercase;color:var(--tape);margin-right:.4rem}
 .dad{margin:3rem 0;text-align:center}
-.dadbtn{display:inline-flex;flex-direction:column;align-items:center;gap:.6rem;background:#04060d;border:4px solid var(--black);box-shadow:8px 8px 0 var(--accent);padding:1.4rem 2rem 1rem;cursor:pointer;max-width:100%}
-.dadbtn img{width:min(520px,80vw);height:auto;display:block;filter:drop-shadow(0 0 14px rgba(255,40,0,.45));transition:transform .2s}
+.dadbtn{position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:.6rem;background:none;border:0;box-shadow:none;padding:2.2rem 2rem 1rem;cursor:pointer;max-width:100%;color:inherit;font:inherit}
+.dadbtn .emb{position:absolute;left:0;right:0;top:0;bottom:2.4rem;pointer-events:none;overflow:visible}
+.dadbtn .emb i{position:absolute;bottom:18%;width:5px;height:5px;border-radius:50%;background:#ff7a1a;box-shadow:0 0 6px 2px rgba(255,90,0,.8);opacity:0;animation:emb 4s ease-out infinite}
+@keyframes emb{0%{transform:translate(0,0) scale(1);opacity:0}12%{opacity:1}100%{transform:translate(var(--dx,10px),-150px) scale(.2);opacity:0}}
+.dadbtn img{position:relative;width:min(520px,80vw);height:auto;display:block;animation:smol 3.4s ease-in-out infinite;transition:transform .2s}
+@keyframes smol{0%,100%{filter:drop-shadow(0 0 8px rgba(255,40,0,.55)) drop-shadow(0 0 26px rgba(255,60,0,.25)) brightness(.92)}18%{filter:drop-shadow(0 0 14px rgba(255,70,0,.8)) drop-shadow(0 0 38px rgba(255,90,0,.45)) brightness(1.08)}34%{filter:drop-shadow(0 0 9px rgba(255,40,0,.6)) drop-shadow(0 0 28px rgba(255,60,0,.3)) brightness(.95)}55%{filter:drop-shadow(0 0 16px rgba(255,80,0,.85)) drop-shadow(0 0 44px rgba(255,100,0,.5)) brightness(1.12)}72%{filter:drop-shadow(0 0 10px rgba(255,50,0,.6)) drop-shadow(0 0 30px rgba(255,60,0,.3)) brightness(.9)}}
+@media (prefers-reduced-motion:reduce){.dadbtn img{animation:none;filter:drop-shadow(0 0 14px rgba(255,40,0,.5))}.dadbtn .emb{display:none}}
 .dadbtn:hover img,.dadbtn:focus-visible img{transform:scale(1.04)}
 .dadsub{font-size:1.15rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
 .dadin{text-align:center;display:flex;flex-direction:column;align-items:center;gap:1rem;padding-top:1rem}
@@ -389,7 +394,7 @@ document.documentElement.classList.add('gated');
   </section>
 
   <section class="dad" id="daddy">
-    <button type="button" class="dadbtn" data-open="daddy" aria-label="Daddy is coming. Open the countdown"><img src="img/daddy.webp" alt="daddy, in red gothic letters with an anarchy A as the second letter"><span class="dadsub">Something is coming &middot; Tap</span></button>
+    <button type="button" class="dadbtn" data-open="daddy" aria-label="Daddy is coming. Open the countdown"><span class="emb" aria-hidden="true"></span><img src="img/daddy.webp" alt="daddy, in red gothic letters with an anarchy A as the second letter"><span class="dadsub">Something is coming &middot; Tap</span></button>
   </section>
 
   <section class="zine" id="whatsnew">
@@ -831,6 +836,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 function tick(){var d=T-Date.now();if(d<0)d=0;var x=Math.floor(d/1000);el.d.textContent=Math.floor(x/86400);el.h.textContent=p(Math.floor(x%86400/3600));el.m.textContent=p(Math.floor(x%3600/60));el.s.textContent=p(x%60)}
 tick();setInterval(tick,1000);
 var g=document.querySelector('[data-close-go]');if(g)g.addEventListener('click',function(e){e.preventDefault();closeAll();var c=$('club');if(c)c.scrollIntoView()})})();
+(function(){var e=document.querySelector('.dadbtn .emb');if(!e)return;var h='';for(var k=0;k<16;k++){h+='<i style="left:'+(8+(k*53)%84)+'%;--dx:'+(((k*29)%40)-20)+'px;animation-delay:-'+(((k*37)%40)/10).toFixed(1)+'s;animation-duration:'+(2.8+((k*17)%20)/10).toFixed(1)+'s"></i>'}e.innerHTML=h})();
 var w=$('wnzine');if(w)w.addEventListener('click',function(){var a=$('tnopen');if(a)a.click()});
 var gbs=[].slice.call(document.querySelectorAll('.gb')),gi=0,LST=[];
 var PATBG='#2b33ab url(img/bluepat.webp) 0 0/200px auto';
