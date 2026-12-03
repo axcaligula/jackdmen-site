@@ -981,6 +981,7 @@ ddb.addEventListener('click',function(e){e.stopPropagation();var o=!dd.classList
 document.addEventListener('click',function(e){if(!dd.contains(e.target)){dd.classList.remove('open');ddb.setAttribute('aria-expanded','false')}});
 [].forEach.call(document.querySelectorAll('[data-open]'),function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-open');dd.classList.remove('open');openO(k)})});
 [].forEach.call(document.querySelectorAll('[data-close]'),function(b){b.addEventListener('click',function(){if(lb.classList.contains('on')){lb.classList.remove('on');if(!cur)root.classList.remove('reading')}else{closeAll();if(last&&last.focus)last.focus()}})});
+[].forEach.call(document.querySelectorAll('a[href="#feed"]'),function(a){a.addEventListener('click',function(e){e.preventDefault();openO('log')})});
 [].forEach.call(document.querySelectorAll('a[href="#novelas"]'),function(a){a.addEventListener('click',function(e){e.preventDefault();openO('nov')})});
 [].forEach.call(document.querySelectorAll('a[href="#ruff"]'),function(a){a.addEventListener('click',function(e){e.preventDefault();openO('ruff')})});
 [].forEach.call(document.querySelectorAll('a[href="#whatsnew"]'),function(a){a.addEventListener('click',function(e){e.preventDefault();openO('wn')})});
