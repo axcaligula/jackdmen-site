@@ -353,7 +353,7 @@ document.documentElement.classList.add('gated');
     <div class="dd" id="dd"><button type="button" id="ddb" aria-haspopup="true" aria-expanded="false">JACKDMEN ▾</button>
       <div class="menu" role="menu"><a href="#top" role="menuitem">Home</a><button type="button" data-open="pin" role="menuitem">Pin-Ups</button><button type="button" data-open="game" role="menuitem">Make your leather man</button><button type="button" data-open="log" role="menuitem">Captain&rsquo;s Log</button></div></div>
     <a href="#zine">TUNNEL</a>
-    <a href="#ruff" data-book="ruff">RUFF HAUS</a>
+    <a href="#ruff">RUFF HAUS</a>
     <a href="#whatsnew">WHAT’S NEW</a>
     <a href="#soon">COMING SOON</a>
     <a href="#shop">SHOP</a>
@@ -533,7 +533,7 @@ document.documentElement.classList.add('gated');
 <footer id="about">
   <div class="in">
     <nav class="links" aria-label="Footer">
-      <a href="#top">JACKDMEN</a><a href="#zine">TUNNEL</a><a href="#club">RUFF HAUS</a><a href="#whatsnew">WHAT’S NEW</a><a href="#soon">COMING SOON</a><a href="#shop">SHOP</a><a href="#about">HISTORY</a><a href="#feed">POSTS</a><a href="#contact">CONTACT</a>
+      <a href="#top">JACKDMEN</a><a href="#zine">TUNNEL</a><a href="#ruff">RUFF HAUS</a><a href="#whatsnew">WHAT’S NEW</a><a href="#soon">COMING SOON</a><a href="#shop">SHOP</a><a href="#about">HISTORY</a><a href="#feed">POSTS</a><a href="#contact">CONTACT</a>
     </nav>
     <div class="links"><a href="#about">Privacy</a><a href="#about">Instagram</a><a href="#club">Newsletter</a></div>
     <div class="legal">Copyright © 2026 JACKDMEN.COM. All models are 18 years old or older, of course. Questions: use the contact form above.</div>
@@ -717,6 +717,29 @@ document.getElementById('sub').addEventListener('submit',function(e){
       <article class="card"><div class="ci dk"><img src="tunnel/ad.jpg?v=4" alt="TUNNEL Supplement 1 cover close-up"></div><div class="ct"><small>Zine</small><h3>Tunnel #1</h3><p>Police Issue. Flip the preview.</p><button class="btn" type="button" id="wnzine">Preview</button></div></article>
     </div>
   </section></div></div>
+<div class="ov" id="ruffov" role="dialog" aria-modal="true" aria-label="Ruff Haus"><div class="ovh"><b>Ruff Haus</b><button class="btn" type="button" data-close>Close ✕</button></div><div class="in"><section class="zine">
+    <div class="tn-ad rh">
+      <button class="tn-pic" type="button" data-book="ruff" aria-label="Open the Ruff Haus Issue One preview"><img src="ruff/ad.jpg?v=2" alt="Cover of Ruff Haus Supplement #1: a blonde pin-up with a black pompadour on a red cover"></button>
+      <div class="tn-txt">
+        <small>Supplement #1 · Adults only</small>
+        <h2 class="zt big" style="border:0;padding:0;margin:0">Ruff Haus <span class="hs">#</span>1</h2>
+        <p>Comics, fake ads, phone-line filth and dirty stories. Flip through the preview.</p><p class="rhnote">Drawn and published on Lexington Ave, Manhattan, in 2013. Released at the NYC Comics Festival.</p>
+        <div class="tn-btns"><button class="btn" type="button" data-book="ruff">Read now 18+</button><a class="btn alt" href="https://jackdmen.storenvy.com/" target="_blank" rel="noopener">Buy here →</a></div>
+      </div>
+    </div>
+  
+    <div class="tn-ad rh rh2" style="background:#9a62c8">
+      <button class="tn-pic" type="button" data-book="ruff2" aria-label="Open the Ruff Haus Issue Two preview"><img src="ruff2/ad.jpg?v=1" alt="Cover of Ruff Haus Supplement #2, the Summer Romance Issue: a muscular man in a cowboy hat holding a martini, wading in the ocean"></button>
+      <div class="tn-txt">
+        <small>Supplement #2 · Summer Romance Issue · Adults only</small>
+        <h2 class="zt big" style="border:0;padding:0;margin:0">Ruff Haus <span class="hs">#</span>2</h2>
+        <p>The Summer Romance Issue. A Fire Island guide, comics, fake ads and dirty stories. Flip through the preview.</p>
+        <div class="tn-btns"><button class="btn" type="button" data-book="ruff2">Read now 18+</button><a class="btn alt" href="https://jackdmen.storenvy.com/" target="_blank" rel="noopener">Buy here →</a></div>
+      </div>
+    </div>
+    <div class="tn-ad t2 rh3" style="background:#f2b705"><div class="tn-pic"><img src="ruff/ruff3.jpg" alt="Cover of Ruff Haus issue 3, black glitter with yellow stripes and a hard-hat worker in chains, coming soon"><b class="cs2">COMING SOON</b></div>
+      <div class="tn-txt"><small>Exposed · Coming soon · Adults only</small><h2 class="zt big" style="border:0;padding:0;margin:0">Ruff Haus <span class="hs">#</span>3</h2><p>Ruff Haus issue 3 is on the way. Join the list to hear first.</p><div class="tn-btns"><a class="btn alt" href="#club">Get notified</a></div></div></div>
+  </section></div></div>
 <div class="ov" id="logov" role="dialog" aria-modal="true" aria-label="Captain's Log"><div class="ovh"><b>Captain&rsquo;s Log</b><button class="btn" type="button" data-close>Close ✕</button></div><div class="in">
 <p class="lead">Notes from the captain. New entries as they happen.</p>
 <div class="logfeed">
@@ -832,7 +855,7 @@ window.addEventListener('resize',function(){if(R.classList.contains('on')&&want(
 <script>
 (function(){
 var root=document.documentElement,$=function(i){return document.getElementById(i)};
-var ov={pin:$('pinov'),game:$('gameov'),wn:$('wnov'),daddy:$('daddyov'),log:$('logov')},lb=$('lb'),cur=null,last=null;
+var ov={pin:$('pinov'),game:$('gameov'),wn:$('wnov'),daddy:$('daddyov'),log:$('logov'),ruff:$('ruffov')},lb=$('lb'),cur=null,last=null;
 function openO(k){closeAll();last=document.activeElement;cur=ov[k];cur.classList.add('on');cur.scrollTop=0;root.classList.add('reading');if(k==='wn'){var v=$('neonv');if(v){v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){})}}}
 window.closeAllOv=function(){closeAll()};
 function closeAll(){var rd=$('reader');if(rd)rd.classList.remove('on');var nv=$('neonv');if(nv)nv.pause();for(var k in ov)ov[k].classList.remove('on');lb.classList.remove('on');root.classList.remove('reading');cur=null;dd.classList.remove('open');ddb.setAttribute('aria-expanded','false')}
@@ -841,6 +864,7 @@ ddb.addEventListener('click',function(e){e.stopPropagation();var o=!dd.classList
 document.addEventListener('click',function(e){if(!dd.contains(e.target)){dd.classList.remove('open');ddb.setAttribute('aria-expanded','false')}});
 [].forEach.call(document.querySelectorAll('[data-open]'),function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-open');dd.classList.remove('open');openO(k)})});
 [].forEach.call(document.querySelectorAll('[data-close]'),function(b){b.addEventListener('click',function(){if(lb.classList.contains('on')){lb.classList.remove('on');if(!cur)root.classList.remove('reading')}else{closeAll();if(last&&last.focus)last.focus()}})});
+[].forEach.call(document.querySelectorAll('a[href="#ruff"]'),function(a){a.addEventListener('click',function(e){e.preventDefault();openO('ruff')})});
 [].forEach.call(document.querySelectorAll('a[href="#whatsnew"]'),function(a){a.addEventListener('click',function(e){e.preventDefault();openO('wn')})});
 (function(){var h=$('dripT');if(!h)return;var sp=h.firstElementChild,t=sp.textContent,o='',k,n=0;
 for(k=0;k<t.length;k++){var c=t[k];if(c===' '){o+=' ';continue}n++;
