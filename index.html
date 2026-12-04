@@ -490,6 +490,18 @@ body{padding-bottom:0}
 .bar nav a.ndon{background:#ffd400;color:#04060d;padding:.05rem .9rem;border:2px solid #04060d;border-radius:999px}.bar nav a.ndon:hover{background:#fff;color:#000}@media(max-width:700px){.bar nav a.ndon{padding:.7rem 1.2rem;margin:.3rem 0;width:auto;align-self:flex-start}}
 @media(min-width:701px){.bar .logo img{height:76px}.bar nav{gap:.4rem .8rem;font-size:.92rem}.bar{gap:.6rem}}@media(min-width:701px) and (max-width:1100px){.bar .logo img{height:60px}}
 @media(min-width:701px) and (max-width:1420px){.bar .logo img{height:60px}.bar nav{gap:.3rem .55rem;font-size:.82rem}.bar nav a.nred,.bar nav a.nyel,.bar nav a.nblue,.bar nav a.ndon{padding:.05rem .45rem}.bar{padding:.4rem .8rem}}
+.igfb p{font-size:1.1rem;margin:0 0 1rem}.igg{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}.igg a{display:block;aspect-ratio:1;overflow:hidden;border:3px solid #04060d;background:#0a1030}.igg img{width:100%;height:100%;object-fit:cover;display:block}.igg a:hover img{transform:scale(1.05)}.igg img{transition:transform .2s}
+@media(max-width:1180px){
+.bar{flex-wrap:nowrap;align-items:center;padding:.4rem .8rem}
+.bar .logo img{height:54px}
+.burger{display:block;margin-left:auto;font:inherit;font-size:1.1rem;text-transform:uppercase;color:#fff;background:#04060d;border:2px solid #dbe4ff;padding:.45rem .9rem;cursor:pointer;letter-spacing:.05em}
+.bar nav{display:none;position:absolute;top:100%;left:0;right:0;background:#2f56d9;border-bottom:4px solid #04060d;flex-direction:column;flex-wrap:nowrap;gap:0;padding:.4rem .8rem 1rem;max-height:calc(100vh - 70px);overflow:auto;font-size:1.25rem}
+.bar.navopen nav{display:flex}
+.bar nav>a,.bar nav .dd>button{display:block;padding:.7rem .2rem;border-bottom:1px solid rgba(255,255,255,.25);text-align:left;width:100%}
+.bar nav a.nred,.bar nav a.nyel,.bar nav a.nblue{padding:.7rem .6rem;margin:.3rem 0;width:auto;align-self:flex-start}
+.bar nav .dd{width:100%}
+.bar nav .dd .menu{position:static;min-width:0;margin:.2rem 0 .5rem}
+.bar nav a.ndon{padding:.7rem 1.2rem;margin:.3rem 0;width:auto;align-self:flex-start}}
 </style>
 </head>
 <body>
@@ -583,6 +595,7 @@ document.documentElement.classList.add('gated');
     <p class="zsub">Straight from Instagram, <a href="https://www.instagram.com/jackdmen/" target="_blank" rel="noopener">@jackdmen</a>.</p>
     <div id="igfeed"><behold-widget feed-id="nalMrdFzR71J6AuNHfVj"></behold-widget>
       <noscript><a class="btn" href="https://www.instagram.com/jackdmen/" target="_blank" rel="noopener">Follow @jackdmen →</a></noscript></div>
+    <div class="igfb" id="igfb" hidden><p>Our Instagram feed is taking a minute to load. Tap any tile to see the latest on Instagram.</p><div class="igg"><a href="https://www.instagram.com/jackdmen/" target="_blank" rel="noopener"><img src="img/harder-1.webp" alt="" loading="lazy"></a><a href="https://www.instagram.com/jackdmen/" target="_blank" rel="noopener"><img src="img/pin-drill.webp" alt="" loading="lazy"></a><a href="https://www.instagram.com/jackdmen/" target="_blank" rel="noopener"><img src="img/pin-coach.webp" alt="" loading="lazy"></a><a href="https://www.instagram.com/jackdmen/" target="_blank" rel="noopener"><img src="img/pin-bench.webp" alt="" loading="lazy"></a><a href="https://www.instagram.com/jackdmen/" target="_blank" rel="noopener"><img src="img/mobile-1.jpg" alt="" loading="lazy"></a><a href="https://www.instagram.com/jackdmen/" target="_blank" rel="noopener"><img src="img/rough5.webp" alt="" loading="lazy"></a></div></div>
     <p style="margin-top:1rem;display:flex;gap:.8rem;flex-wrap:wrap"><button class="btn" type="button" data-open="ig">Open the Instagram page</button><a class="btn" href="https://www.instagram.com/jackdmen/" target="_blank" rel="noopener">Follow @jackdmen →</a></p>
     <script>(() => {if(window.__bhldScript)return;window.__bhldScript=true;const d=document,s=d.createElement("script");s.type="module";s.src="https://w.behold.so/widget.js";setTimeout(()=>{d.head.append(s);},0);})();</script>
   </section>
@@ -1235,5 +1248,6 @@ var sd=document.querySelector('.pside');if(sd){var w=document.createElement('div
 })();</script>
 <script>(function(){var b=document.getElementById('rhtipb');if(!b)return;b.addEventListener('click',function(){var sel=document.getElementById('ct');if(sel){for(var i=0;i<sel.options.length;i++)if(sel.options[i].text.indexOf('Ruff Haus')>-1)sel.selectedIndex=i}var r=document.getElementById('report');if(r)r.scrollIntoView({behavior:'smooth'});setTimeout(function(){var m=document.getElementById('cm');if(m)m.focus({preventScroll:true})},500)})})();</script>
 <script>(function(){var bar=document.querySelector('.bar'),b=document.getElementById('burger');if(!b)return;b.addEventListener('click',function(){var o=bar.classList.toggle('navopen');b.setAttribute('aria-expanded',o);b.textContent=o?'✕ Close':'☰ Menu'});document.getElementById('mainnav').addEventListener('click',function(e){var t=e.target.closest('a,button');if(!t||t.id==='ddb')return;bar.classList.remove('navopen');b.setAttribute('aria-expanded','false');b.textContent='☰ Menu'})})();</script>
+<script>setTimeout(function(){var w=document.querySelector('#igfeed behold-widget'),fb=document.getElementById('igfb');if(!w||!fb)return;var ok=false;try{ok=customElements.get('behold-widget')&&w.shadowRoot&&w.shadowRoot.childElementCount>0&&w.getBoundingClientRect().height>80}catch(e){}if(!ok){fb.hidden=false;w.style.display='none'}},6000);</script>
 </body>
 </html>
