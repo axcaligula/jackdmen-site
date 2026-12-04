@@ -475,16 +475,17 @@ html.gated .pside,html.gated .prail{display:none}@media(min-width:1560px){.pside
 .main-story.drop .cover,.main-story.drop .cover.soon:hover,.main-story.drop .cover:hover{transform:rotate(-3deg);max-width:84%;margin-top:-2.5rem;margin-bottom:.5rem}
 #new.drop .pic{transform:rotate(3deg);max-width:84%}
 .soonrough img{transform:rotate(-3deg);max-width:70%}
-body{padding-bottom:70px;overflow-x:clip}
-.psidew{top:auto;bottom:0;left:0;right:0}
-.psidew .pside{display:block;min-height:64px;writing-mode:horizontal-tb;transform:none;position:relative;padding:.7rem 7.6rem .7rem .7rem;font-size:1.05rem;letter-spacing:.04em;border:0;border-top:4px solid #ffe27a;text-align:left;line-height:1.1;background:linear-gradient(180deg,#e0140f,#8f0000);box-shadow:0 -6px 18px rgba(0,0,0,.6)!important;animation:padup .7s cubic-bezier(.2,1.6,.4,1) 1.2s both,padpulse 2.6s ease-in-out 2.2s infinite!important}
-.psidew .pside::before{content:"";float:left;width:46px;height:46px;margin:0 .7rem 0 0;background:url(img/pin-coach.webp) center top/cover;border:2px solid #fff}
-.psidew .pside::after{content:"JOIN →";position:absolute;right:2.9rem;top:50%;transform:translateY(-50%);background:#ffe27a;color:#000;padding:.4rem .6rem;border:2px solid #000;font-size:1rem}
-.psidew .patx{top:50%;right:.5rem;left:auto;transform:translateY(-50%);z-index:50}
+body{overflow-x:clip}
+.psidew{top:30%;bottom:auto;left:auto;right:0}
+.psidew .pside{display:block;position:static;writing-mode:vertical-rl;transform:rotate(180deg);padding:1rem .6rem;font-size:1.2rem;line-height:1.15;letter-spacing:.08em;border:4px solid #ffe27a;border-right:0;background:linear-gradient(180deg,#e0140f,#8f0000);box-shadow:-6px 6px 0 #000!important;animation:sideup .7s cubic-bezier(.2,1.5,.4,1) 1.2s both,sidepulse 2.4s ease-in-out 2.2s infinite!important}
+.psidew .pside b{display:inline;font-size:1.3rem}
+.psidew .pside::before{content:none}
+.psidew .pside::after{content:"JOIN →";position:static;transform:none;display:inline-block;margin-top:.9rem;background:#ffe27a;color:#000;padding:.5rem .35rem;border:3px solid #000;font-size:1.15rem}
+.psidew .patx{top:-14px;left:-14px;right:auto;transform:none;z-index:50;width:2.3rem;height:2.3rem}
+body{padding-bottom:0}
 }
-@keyframes padup{from{transform:translateY(120%)}to{transform:none}}
-@keyframes padpulse{0%,100%{transform:none}50%{transform:scale(1.03)}}
-@media(max-width:700px){.psidew .pside b{display:block;font-size:1.2rem}}
+@keyframes sideup{from{transform:translateX(-120%) rotate(180deg)}to{transform:rotate(180deg)}}
+@keyframes sidepulse{0%,100%{transform:rotate(180deg)}50%{transform:rotate(180deg) translateX(6px)}}
 </style>
 </head>
 <body>
