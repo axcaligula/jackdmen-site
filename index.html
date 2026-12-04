@@ -402,8 +402,8 @@ html.gated .pside,html.gated .prail{display:none}@media(min-width:1560px){.pside
 .stone .end{text-align:center;margin-top:2rem;letter-spacing:.3em}
 @media(max-width:600px){.stone{padding:1.6rem 1.1rem 2rem;border-radius:70px 70px 8px 8px/50px 50px 8px 8px}}
 .bar nav a.nred{background:#e0140f;color:#fff;padding:.05rem .55rem;border:2px solid #000}
-.bar nav a.nyel{background:#ffd400;color:#04060d;padding:.05rem .55rem;border:2px solid #000}
-.bar nav a.nred:hover,.bar nav a.nyel:hover{background:#fff;color:#000}
+.bar nav a.nyel,.bar nav a.nora{background:#ffd400;color:#04060d;padding:.05rem .55rem;border:2px solid #000}
+.bar nav a.nred:hover,.bar nav a.nyel:hover,.bar nav a.nora:hover{background:#fff;color:#000}
 .pat,.pside{animation:none!important;box-shadow:0 0 0 3px #000!important}
 .prail{filter:none}
 .contact img{border:0;box-shadow:none;max-width:none;width:100%}
@@ -476,7 +476,7 @@ html.gated .pside,html.gated .prail{display:none}@media(min-width:1560px){.pside
 .bar nav{display:none;position:absolute;top:100%;left:0;right:0;background:#2f56d9;border-bottom:4px solid #04060d;flex-direction:column;flex-wrap:nowrap;gap:0;padding:.4rem .8rem 1rem;max-height:calc(100vh - 70px);overflow:auto;font-size:1.25rem}
 .bar.navopen nav{display:flex}
 .bar nav>a,.bar nav .dd>button{display:block;padding:.7rem .2rem;border-bottom:1px solid rgba(255,255,255,.25);text-align:left;width:100%}
-.bar nav a.nred,.bar nav a.nyel,.bar nav a.nblue{padding:.7rem .6rem;margin:.3rem 0;width:auto;align-self:flex-start}
+.bar nav a.nred,.bar nav a.nyel,.bar nav a.nora,.bar nav a.nblue{padding:.7rem .6rem;margin:.3rem 0;width:auto;align-self:flex-start}
 .bar nav .dd{width:100%}
 .bar nav .dd .menu{position:static;min-width:0;margin:.2rem 0 .5rem}
 .main-story.drop .cover,.main-story.drop .cover.soon:hover,.main-story.drop .cover:hover{transform:rotate(-3deg);max-width:84%;margin-top:-2.5rem;margin-bottom:.5rem}
@@ -497,7 +497,7 @@ body{padding-bottom:0}
 .tipw{text-align:center;margin:0 0 1.5rem}.tipcap{display:inline-block;background:#ffd400;color:#04060d;text-decoration:none;text-transform:uppercase;font-size:1.25rem;padding:.7rem 1.8rem;border-radius:999px;border:3px solid #04060d;box-shadow:0 4px 0 #04060d;transition:transform .15s}.tipcap:hover{transform:translateY(-2px);background:#ffe55c}
 .bar nav a.ndon{background:#ffd400;color:#04060d;padding:.05rem .9rem;border:2px solid #04060d;border-radius:999px}.bar nav a.ndon:hover{background:#fff;color:#000}@media(max-width:700px){.bar nav a.ndon{padding:.7rem 1.2rem;margin:.3rem 0;width:auto;align-self:flex-start}}
 @media(min-width:701px){.bar .logo img{height:76px}.bar nav{gap:.4rem .8rem;font-size:.92rem}.bar{gap:.6rem}}@media(min-width:701px) and (max-width:1100px){.bar .logo img{height:60px}}
-@media(min-width:701px) and (max-width:1420px){.bar .logo img{height:60px}.bar nav{gap:.3rem .55rem;font-size:.82rem}.bar nav a.nred,.bar nav a.nyel,.bar nav a.nblue,.bar nav a.ndon{padding:.05rem .45rem}.bar{padding:.4rem .8rem}}
+@media(min-width:701px) and (max-width:1420px){.bar .logo img{height:60px}.bar nav{gap:.3rem .55rem;font-size:.82rem}.bar nav a.nred,.bar nav a.nyel,.bar nav a.nora,.bar nav a.nblue,.bar nav a.ndon{padding:.05rem .45rem}.bar{padding:.4rem .8rem}}
 .igfb p{font-size:1.1rem;margin:0 0 1rem}.igg{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}.igg a{display:block;aspect-ratio:1;overflow:hidden;border:3px solid #04060d;background:#0a1030}.igg img{width:100%;height:100%;object-fit:cover;display:block}.igg a:hover img{transform:scale(1.05)}.igg img{transition:transform .2s}
 @media(max-width:1180px){
 .bar{flex-wrap:nowrap;align-items:center;padding:.4rem .8rem}
@@ -506,7 +506,7 @@ body{padding-bottom:0}
 .bar nav{display:none;position:absolute;top:100%;left:0;right:0;background:#2f56d9;border-bottom:4px solid #04060d;flex-direction:column;flex-wrap:nowrap;gap:0;padding:.4rem .8rem 1rem;max-height:calc(100vh - 70px);overflow:auto;font-size:1.25rem}
 .bar.navopen nav{display:flex}
 .bar nav>a,.bar nav .dd>button{display:block;padding:.7rem .2rem;border-bottom:1px solid rgba(255,255,255,.25);text-align:left;width:100%}
-.bar nav a.nred,.bar nav a.nyel,.bar nav a.nblue{padding:.7rem .6rem;margin:.3rem 0;width:auto;align-self:flex-start}
+.bar nav a.nred,.bar nav a.nyel,.bar nav a.nora,.bar nav a.nblue{padding:.7rem .6rem;margin:.3rem 0;width:auto;align-self:flex-start}
 .bar nav .dd{width:100%}
 .bar nav .dd .menu{position:static;min-width:0;margin:.2rem 0 .5rem}
 .bar nav a.ndon{padding:.7rem 1.2rem;margin:.3rem 0;width:auto;align-self:flex-start}}
@@ -547,6 +547,7 @@ body{padding-bottom:0}
 .badge{padding-top:1.5rem}
 .badge img{height:250px;object-fit:cover;object-position:50% 40%}
 }
+.bar nav a.nora{background:#ff7a00!important;color:#04060d}.bar nav a.nora:hover{background:#fff!important}
 </style>
 </head>
 <body>
@@ -571,9 +572,10 @@ document.documentElement.classList.add('gated');
   <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="mainnav">☰ Menu</button>
   <nav aria-label="Main" id="mainnav">
     <div class="dd" id="dd"><button type="button" id="ddb" aria-haspopup="true" aria-expanded="false">JACKDMEN ▾</button>
-      <div class="menu" role="menu"><button type="button" class="mlog" data-open="log" role="menuitem">Captain&rsquo;s Log</button><a href="#top" role="menuitem">Home</a><a href="#report" role="menuitem">File a report</a><button type="button" data-open="pin" role="menuitem">Pin-Ups</button><button type="button" data-open="game" role="menuitem">Make your leather man</button></div></div>
+      <div class="menu" role="menu"><a href="#top" role="menuitem">Home</a><a href="#report" role="menuitem">File a report</a><button type="button" data-open="pin" role="menuitem">Pin-Ups</button><button type="button" data-open="game" role="menuitem">Make your leather man</button></div></div>
     <a class="nred" href="#whatsnew">WHAT’S NEW</a>
     <a class="nyel" href="#soon" data-open="soon">COMING SOON</a>
+    <a class="nora" href="#log" data-open="log">CAPTAIN&rsquo;S LOG</a>
     <a href="#ruff">RUFF HAUS</a>
     <a href="#zine">TUNNEL</a>
     <a href="#novelas">NOVELAS</a>
