@@ -555,6 +555,11 @@ body{padding-bottom:0}
 @media(max-width:700px){.bar .logo{width:150px;height:44px}.bar .logo img{top:-2px}}
 @media(min-width:701px){.ov .ovh b{margin-left:clamp(210px,19vw,300px)}}
 .news .billy{width:min(380px,86%);height:auto;transform:rotate(-3deg);margin:0 0 .4rem -.4rem}
+
+#rdend{position:fixed;right:1.2rem;bottom:1rem;z-index:5;font:italic 400 2rem/1 Impact,'Anton',sans-serif;letter-spacing:.04em;background:#ffe14a;color:#04060d;padding:.35rem .9rem;border:3px solid #000;box-shadow:4px 4px 0 #000;transform:rotate(-3deg)}
+#rdend[hidden]{display:none}
+#reader .rd-bar .btn[disabled]{opacity:.35;pointer-events:none}
+@media(min-width:701px){#reader .rd-top b{margin-left:clamp(210px,19vw,300px)}}
 </style>
 </head>
 <body>
@@ -1181,6 +1186,7 @@ document.getElementById('sub').addEventListener('submit',function(e){
   <div class="rd-top"><b>TUNNEL · Police Issue</b><button class="btn" id="rdclose" type="button">Close ✕</button></div>
   <div class="rd-stage" id="rdstage"><div class="rd-zoom" id="rdzoom"><div class="rd-book" id="rdbook"></div></div></div>
   <div class="rd-bar"><button class="btn" id="rdprev" type="button" aria-label="Previous page">← Back</button><span id="rdcount" aria-live="polite">Cover</span><button class="btn" id="rdnext" type="button" aria-label="Next page">Next →</button><a class="btn alt" id="rdbuy" style="background:#2f56d9;color:#fff" href="https://jackdmen.storenvy.com/" target="_blank" rel="noopener">Buy here →</a><a class="btn alt pbtn" id="rdpat" href="https://www.patreon.com/c/Jackdmen" target="_blank" rel="noopener">Uncut &amp; raw on Patreon →</a></div>
+  <b id="rdend" hidden>END</b>
   <p class="rd-note" id="rdnote" hidden>Drawn and published on Lexington Ave, Manhattan, in 2013. Released at the NYC Comics Festival.</p>
 <script>
 (function(){
@@ -1200,9 +1206,15 @@ function z(){var L=[].slice.call(bk.children),n=L.length;
   if(mode==='two'){bk.style.transform=i===0?'translateX(-25%)':(i===n&&!CUR.nb?'translateX(25%)':'none');
     cnt.textContent=i===0?'Cover':(i===n&&!CUR.nb?'Back cover':'Pages '+(2*i)+'–'+(2*i+1))}
   else{bk.style.transform='none';cnt.textContent=i===0?'Cover':'Page '+(i+1)+' / '+P}}
-function go(d){i=Math.max(0,Math.min(max(),i+d));z();if(typeof lens!=='undefined')lens.style.display='none'}
+var SER=['ruff','ruff2','ruff3'];
+function curKey(){for(var k in BKS)if(BKS[k]===CUR)return k;return 'tunnel'}
+function setBook(k,toEnd){CUR=BKS[k];P=CUR.P;R.style.setProperty('--ar',CUR.ar);R.setAttribute('aria-label',CUR.n);document.querySelector('.rd-top b').textContent=CUR.t;document.getElementById('rdnote').hidden=CUR!==BKS.ruff;document.getElementById('rdbuy').style.display=CUR===BKS.novela?'none':'';i=0;build(want());if(toEnd){i=max();z()}ends()}
+function ends(){var k=curKey(),n=SER.indexOf(k),atEnd=i>=max()&&(n<0||n===SER.length-1),atStart=i===0&&(n<=0);document.getElementById('rdend').hidden=!atEnd;document.getElementById('rdnext').disabled=atEnd;document.getElementById('rdprev').disabled=atStart}
+function go(d){var k=curKey(),n=SER.indexOf(k);
+  if(n>=0){if(d>0&&i>=max()&&n<SER.length-1){setBook(SER[n+1],false);return}if(d<0&&i===0&&n>0){setBook(SER[n-1],true);return}}
+  i=Math.max(0,Math.min(max(),i+d));z();ends();if(typeof lens!=='undefined')lens.style.display='none'}
 function want(){return 'two'}
-function open(k){if(window.closeAllOv)window.closeAllOv();CUR=BKS[typeof k==='string'?k:'tunnel'];P=CUR.P;R.style.setProperty('--ar',CUR.ar);R.setAttribute('aria-label',CUR.n);document.querySelector('.rd-top b').textContent=CUR.t;document.getElementById('rdnote').hidden=CUR!==BKS.ruff;document.getElementById('rdbuy').style.display=CUR===BKS.novela?'none':'';last=document.activeElement;i=0;build(want());R.classList.add('on');root.classList.add('reading');document.getElementById('rdclose').focus()}
+function open(k){if(window.closeAllOv)window.closeAllOv();CUR=BKS[typeof k==='string'?k:'tunnel'];P=CUR.P;R.style.setProperty('--ar',CUR.ar);R.setAttribute('aria-label',CUR.n);document.querySelector('.rd-top b').textContent=CUR.t;document.getElementById('rdnote').hidden=CUR!==BKS.ruff;document.getElementById('rdbuy').style.display=CUR===BKS.novela?'none':'';last=document.activeElement;i=0;build(want());ends();R.classList.add('on');root.classList.add('reading');document.getElementById('rdclose').focus()}
 function close(){R.classList.remove('on');if(!document.querySelector('.ov.on'))root.classList.remove('reading');if(last&&last.focus)last.focus()}
 document.getElementById('tnopen').addEventListener('click',function(){open('tunnel')});
 document.getElementById('tnopen2').addEventListener('click',function(){open('tunnel')});
