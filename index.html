@@ -451,8 +451,7 @@ document.documentElement.classList.add('gated');
       <p class="rptp">See something? Say something. Tell one of our officers what happened. Reports are read by an officer on duty.</p>
       <div class="cfr"><div><label for="cn">Your name</label><input id="cn" name="name" type="text" autocomplete="name"></div>
       <div><label for="ce">Email or phone (so an officer can reach you)</label><input id="ce" name="email" type="text" autocomplete="email"></div></div>
-      <div class="cfr"><div><label for="ct">Type of incident</label><select id="ct" name="incident_type"><option>Suspicious hotness</option><option>Public indecency</option><option>Missing item (lost boots, brass, etc.)</option><option>Disturbing the peace</option><option>Commendation for an officer</option><option>Request for backup</option><option>Other</option></select></div>
-      <div><label for="co">Officer involved</label><select id="co" name="officer"><option>Any officer on duty</option><option>Officer Apollo</option><option>The Eagle</option><option>Don't know his name</option></select></div></div>
+      <div><label for="ct">Type of incident</label><select id="ct" name="incident_type"><option value="" selected>Incident</option><option>Hot men</option><option>Hot man</option><option>Public indecency</option><option>Missing item (lost boots, brass, etc.)</option><option>Disturbing the peace</option><option>Commendation for an officer</option><option>Request for backup</option><option>Other</option></select></div>
       <div class="cfr"><div><label for="cw">Date and time of incident</label><input id="cw" name="when" type="text" placeholder="Last Friday, around midnight"></div>
       <div><label for="cl">Location</label><input id="cl" name="location" type="text" placeholder="Bar, street, bathhouse..."></div></div>
       <div><label for="cs">Description of the suspect (if any)</label><input id="cs" name="suspect" type="text" placeholder="Height, build, boots, mustache..."></div>
@@ -1100,7 +1099,7 @@ f.addEventListener('submit',function(e){e.preventDefault();
 if(!f.message.value.trim()){m.textContent='An officer needs a statement. Write what happened.';return}
 if(!f.sworn.checked){m.textContent='Check the box to swear to your statement.';return}
 b.disabled=true;m.textContent='Filing report…';
-var d={};['name','email','incident_type','officer','when','location','suspect','message'].forEach(function(k){d[k]=f[k].value});
+var d={};['name','email','incident_type','when','location','suspect','message'].forEach(function(k){d[k]=f[k].value});
 d.case_number=kase;d.sworn='yes';d._subject='New report filed at JACKDMEN.COM ('+kase+')';d._captcha='false';d._honey=f._honey.value;
 fetch('https://formsubmit.co/ajax/apollocaligula@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)})
 .then(function(r){return r.json()}).then(function(j){if(j&&(j.success===true||j.success==='true')){m.textContent='Report filed. Your case number is '+kase+'. An officer will review it.';f.reset();kase=cn();rc.textContent='Case No. '+kase}else{m.textContent='Could not file the report. Try again in a minute.'}b.disabled=false})
