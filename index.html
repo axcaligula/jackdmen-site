@@ -411,9 +411,9 @@ html.gated .pside,html.gated .prail{display:none}@media(min-width:1560px){.pside
 @media(prefers-reduced-motion:reduce){.flip .fl-in{transition:none}}
 .mast .logoshine{position:relative;z-index:1;display:block;width:min(780px,92%);line-height:0}
 .mast .logoshine img{width:100%;z-index:auto}
-.mast .logoshine::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 0%,transparent 45%,rgba(74,115,230,.6) 48%,rgba(255,190,40,1) 50%,rgba(74,115,230,.6) 52%,transparent 55%,transparent 100%);background-size:500% 100%;background-position:75% 0;mix-blend-mode:multiply;animation:shine 4.6s ease-in-out infinite}
-@keyframes shine{0%{background-position:75% 0}45%,100%{background-position:25% 0}}
-@media(prefers-reduced-motion:reduce){.mast .logoshine::after{animation:none;background:none}}
+.mast .logoshine .lsh{position:absolute;left:0;top:0;pointer-events:none;filter:sepia(1) saturate(7) hue-rotate(-8deg) brightness(1.25);mix-blend-mode:normal;-webkit-mask-image:linear-gradient(105deg,transparent 44%,#000 50%,transparent 56%);mask-image:linear-gradient(105deg,transparent 44%,#000 50%,transparent 56%);-webkit-mask-size:500% 100%;mask-size:500% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:75% 0;mask-position:75% 0;animation:shine 4.6s ease-in-out infinite}
+@keyframes shine{0%{-webkit-mask-position:75% 0;mask-position:75% 0}45%,100%{-webkit-mask-position:25% 0;mask-position:25% 0}}
+@media(prefers-reduced-motion:reduce){.mast .logoshine .lsh{display:none}}
 </style>
 </head>
 <body>
@@ -453,7 +453,7 @@ document.documentElement.classList.add('gated');
 <section class="mast" id="top">
   <canvas id="shaft" aria-hidden="true"></canvas>
   <h1>JACKDMEN.COM</h1>
-  <span class="logoshine"><img src="img/mastlogo.png" alt="JACKDMEN.COM logo with sheriff star"></span>
+  <span class="logoshine"><img src="img/mastlogo.png" alt="JACKDMEN.COM logo with sheriff star"><img class="lsh" src="img/mastlogo.png" alt="" aria-hidden="true"></span>
   <div class="sub"><span>BOOTS BRASS WORKING CLASS</span><span>27 October 2026</span></div>
 </section>
 <div class="tape" aria-hidden="true"></div>
