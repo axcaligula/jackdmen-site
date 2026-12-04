@@ -414,6 +414,15 @@ html.gated .pside,html.gated .prail{display:none}@media(min-width:1560px){.pside
 .mast .logoshine .lsh{position:absolute;left:0;top:0;pointer-events:none;filter:sepia(1) saturate(7) hue-rotate(-8deg) brightness(1.25);mix-blend-mode:normal;-webkit-mask-image:linear-gradient(105deg,transparent 44%,#000 50%,transparent 56%);mask-image:linear-gradient(105deg,transparent 44%,#000 50%,transparent 56%);-webkit-mask-size:500% 100%;mask-size:500% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:75% 0;mask-position:75% 0;animation:shine 4.6s ease-in-out infinite}
 @keyframes shine{0%{-webkit-mask-position:75% 0;mask-position:75% 0}45%,100%{-webkit-mask-position:25% 0;mask-position:25% 0}}
 @media(prefers-reduced-motion:reduce){.mast .logoshine .lsh{display:none}}
+.patw{position:relative}
+.patw.tallw{margin:0}
+.patx{position:absolute;top:6px;right:6px;z-index:5;width:2rem;height:2rem;display:grid;place-items:center;background:#000;color:#fff;border:2px solid #ffe27a;border-radius:50%;font:inherit;font-size:1.1rem;line-height:1;padding:0;cursor:pointer}
+.patx:hover{background:#ffe27a;color:#000}
+.pside .patx{display:none}
+.psidew{position:fixed;right:0;top:42%;z-index:40}
+.psidew .pside{position:static;display:block}
+.psidew .patx{position:absolute;top:-12px;left:-12px;right:auto}
+@media(min-width:1560px){.psidew{display:none}}
 </style>
 </head>
 <body>
@@ -1136,5 +1145,12 @@ fetch('https://formsubmit.co/ajax/apollocaligula@gmail.com',{method:'POST',heade
 .catch(function(){m.textContent='Could not send. Try again in a minute.';b.disabled=false})})})();
 </script>
 <script>(function(){var b=document.getElementById('bizflip');if(!b)return;b.addEventListener('click',function(){var o=b.getAttribute('aria-pressed')==='true';b.setAttribute('aria-pressed',o?'false':'true');b.setAttribute('aria-label',o?'Business card. Click to flip it over.':'Back of the business card. Click to flip it back.')})})();</script>
+<script>(function(){
+function gone(){try{return sessionStorage.getItem('adsx')==='1'}catch(e){return false}}
+function mk(el,cls){var w=document.createElement('div');w.className='patw '+(cls||'');el.parentNode.insertBefore(w,el);w.appendChild(el);var b=document.createElement('button');b.type='button';b.className='patx';b.setAttribute('aria-label','Close ad');b.textContent='\u2715';b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();w.remove()});w.appendChild(b);return w}
+[].forEach.call(document.querySelectorAll('a.pat'),function(a){mk(a,a.classList.contains('tall')?'tallw':'')});
+var sd=document.querySelector('.pside');if(sd){var w=document.createElement('div');w.className='psidew';sd.parentNode.insertBefore(w,sd);w.appendChild(sd);var b=document.createElement('button');b.type='button';b.className='patx';b.setAttribute('aria-label','Close ad');b.textContent='\u2715';b.addEventListener('click',function(){w.remove()});w.appendChild(b)}
+[].forEach.call(document.querySelectorAll('.prail'),function(r){var b=document.createElement('button');b.type='button';b.className='patx';b.setAttribute('aria-label','Close ads');b.textContent='\u2715';b.style.zIndex=9;b.addEventListener('click',function(){r.remove()});r.insertBefore(b,r.firstChild);r.style.pointerEvents='auto'});
+})();</script>
 </body>
 </html>
