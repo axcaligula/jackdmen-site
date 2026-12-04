@@ -294,6 +294,13 @@ footer .legal{width:100%;font-size:1rem}
 #lb .lbp{display:flex;gap:.6rem;align-items:center;justify-content:center;min-width:0}
 #lb .lbp img{min-width:0;width:100%;height:auto;max-height:80vh}#lb .lbp #lbimg2:not([hidden]),#lb .lbp #lbimg:not(:only-child){}#lb .lbp.two img{width:48%}
 #lb .lbp img[hidden]{display:none}
+#lb .lbp.pinf{position:relative;aspect-ratio:1/1;width:100%;max-width:min(100%,86vh);margin:0 auto;display:block;background:#33409a url(img/bluetile.webp) 0 0/40% auto;border:4px solid #000;box-shadow:8px 8px 0 #000}
+#lb .lbp.pinf #lbimg{position:absolute;left:18.4%;top:4.3%;width:60.8%;height:88.3%;max-height:none;max-width:none;object-fit:cover;border:0;margin:0;background:none!important}
+#lb .lbp.pinf::after{content:"";position:absolute;right:3.5%;bottom:.5%;width:29%;aspect-ratio:429/392;background:url(img/star-badge.webp) center/contain no-repeat;pointer-events:none;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.6))}
+#lbend{position:fixed;right:1.2rem;bottom:1rem;z-index:5;font:italic 400 2rem/1 Impact,'Anton',sans-serif;letter-spacing:.04em;background:#ffe14a;color:#04060d;padding:.35rem .9rem;border:3px solid #000;box-shadow:4px 4px 0 #000;transform:rotate(-3deg)}
+#lbend[hidden]{display:none}
+#lb .lbn .btn[disabled]{opacity:.35;pointer-events:none}
+
 .card .clk{cursor:pointer}.card .ci.clk:hover,.card .ci.clk:focus-visible{outline:4px solid var(--tape);outline-offset:-4px}
 .card h3.clk:hover{color:var(--tape)}
 .card .ci.poster{background:#e6e3df}
@@ -1122,7 +1129,7 @@ document.getElementById('sub').addEventListener('submit',function(e){
 <button class="tg" type="button" data-k="jock" aria-pressed="false">Jock <span>off</span></button>
 <button class="tg" type="button" data-k="boots" aria-pressed="false">Boots <span>off</span></button>
 <div class="row"><button class="btn" type="button" id="mkall">Dress me</button><button class="btn" type="button" id="mkrnd">Random</button><button class="btn" type="button" id="mkclr">Strip</button><button class="btn" type="button" id="mksave">Save pic</button></div></div></div></div></div>
-<div id="lb" role="dialog" aria-modal="true" aria-label="Post"><button class="btn x" type="button" data-close>Close ✕</button><div class="box"><div class="lbp"><img id="lbimg" alt=""><img id="lbimg2" alt="" hidden></div><div><h3 id="lbt"></h3><p id="lbb"></p><div class="lbn"><button class="btn" type="button" id="lbprev">← Back</button><button class="btn" type="button" id="lbnext">Next →</button></div><a class="btn" id="lbshop" href="https://jackdmen.storenvy.com/" target="_blank" rel="noopener">Visit the shop →</a></div></div></div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Post"><button class="btn x" type="button" data-close>Close ✕</button><div class="box"><div class="lbp"><img id="lbimg" alt=""><img id="lbimg2" alt="" hidden></div><div><h3 id="lbt"></h3><p id="lbb"></p><div class="lbn"><button class="btn" type="button" id="lbprev">← Back</button><button class="btn" type="button" id="lbnext">Next →</button></div><a class="btn" id="lbshop" href="https://jackdmen.storenvy.com/" target="_blank" rel="noopener">Visit the shop →</a></div></div><b id="lbend" hidden>END</b></div>
 <div id="reader" role="dialog" aria-modal="true" aria-label="TUNNEL Supplement #1 preview">
   <div class="rd-top"><b>TUNNEL · Police Issue</b><button class="btn" id="rdclose" type="button">Close ✕</button></div>
   <div class="rd-stage" id="rdstage"><div class="rd-zoom" id="rdzoom"><div class="rd-book" id="rdbook"></div></div></div>
@@ -1229,7 +1236,7 @@ var g=document.querySelector('[data-close-go]');if(g)g.addEventListener('click',
 var w=$('wnzine');if(w)w.addEventListener('click',function(){var a=$('tnopen');if(a)a.click()});
 var gbs=[].slice.call(document.querySelectorAll('.gb')),gi=0,LST=[];
 var PATBG='#2b33ab url(img/bluepat.webp) 0 0/200px auto';
-function postItem(b){return {imgs:[{s:b.getAttribute('data-src'),a:b.querySelector('img').alt}],bg:'',t:b.getAttribute('data-t'),b:b.getAttribute('data-b'),shop:true}}
+function postItem(b){return {imgs:[{s:b.getAttribute('data-src'),a:b.querySelector('img').alt}],bg:'',t:b.getAttribute('data-t'),b:b.getAttribute('data-b'),shop:true,pin:!!b.closest('#pinov')}}
 function cardItem(c){var im=[].slice.call(c.querySelectorAll('.ci img')).map(function(x){return {s:x.getAttribute('src'),a:x.alt}});
   var eg=c.classList.contains('eagle'),bg=eg?'':(c.querySelector('.ci.poster')?'#e6e3df':c.querySelector('.ci img[src*="s-spa"]')?'#92c1f0':c.querySelector('.ci img[src*="s-juicy"]')?'#4a73e6':c.querySelector('.ci.dk')?'#04060d':PATBG);
   var h=c.querySelector('h3'),p=c.querySelector('p'),sm=c.querySelector('small');
@@ -1238,14 +1245,13 @@ var EGC=[['Olive','#6b7a2f'],['Orange','#e8731a'],['Red','#c4161c'],['Royal blue
 function egStop(){if(egT){clearInterval(egT);egT=null}}
 function egStart(){egStop();egI=0;function t(){if(!lb.classList.contains('on')){egStop();return}var c=EGC[egI%4];$('lbimg').style.transition='background-color .9s ease';$('lbimg').style.backgroundColor=c[1];$('lbt').textContent=c[0];$('lbb').textContent='Eagle shirt. It\u2019s all up to Eagle, whatever they do.';egI++}
   t();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)egT=setInterval(t,2200)}
-function show(list,n){egStop();$('lbimg').style.transition='';LST=list;gi=(n+list.length)%list.length;var it=list[gi],a=$('lbimg'),b2=$('lbimg2');
+function show(list,n){if(n<0||n>=list.length)return;egStop();$('lbimg').style.transition='';LST=list;gi=n;var it=list[gi],a=$('lbimg'),b2=$('lbimg2');$('lbimg').parentNode.classList.toggle('pinf',!!it.pin);var last=gi===list.length-1;$('lbend').hidden=!last;$('lbnext').disabled=last;$('lbprev').disabled=gi===0;
   a.src=it.imgs[0].s;a.alt=it.imgs[0].a;a.style.background=it.eg?($('egp')?$('egp').style.backgroundColor:'#6b7a2f'):it.bg;
   $('lbimg').parentNode.classList.toggle('two',!!it.imgs[1]);if(it.imgs[1]){b2.src=it.imgs[1].s;b2.alt=it.imgs[1].a;b2.hidden=false;b2.style.background=it.bg}else{b2.hidden=true}
   $('lbt').textContent=it.t;$('lbb').textContent=it.b;$('lbshop').style.display=it.shop?'':'none';
   lb.classList.add('on');root.classList.add('reading');if(it.eg)egStart()}
-var PI=gbs.map(postItem);
-function showPost(n){show(PI,n)}
-gbs.forEach(function(b,n){b.addEventListener('click',function(){showPost(n)})});
+var GR={};gbs.forEach(function(b){var k=b.closest('#pinov')?'p':'o';(GR[k]=GR[k]||[]).push(b)});
+Object.keys(GR).forEach(function(k){var L2=GR[k].map(postItem);GR[k].forEach(function(b,n){b.addEventListener('click',function(){show(L2,n)})})});
 var cards=[].slice.call(document.querySelectorAll('#wnlist .card')).filter(function(c){return !c.querySelector('#wnzine')}),CI=cards.map(cardItem);
 cards.forEach(function(c,n){var h=c.querySelector('.ci'),t=c.querySelector('h3');[h,t].forEach(function(e){if(!e)return;e.classList.add('clk');e.setAttribute('tabindex','0');e.setAttribute('role','button');
   e.addEventListener('click',function(){show(CI,n)});e.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();show(CI,n)}})})});
