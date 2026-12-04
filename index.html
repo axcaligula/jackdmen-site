@@ -445,7 +445,7 @@ document.documentElement.classList.add('gated');
     <a href="#novelas">NOVELAS</a>
     <a href="#about">HISTORY</a>
     <a href="#contact">CONTACT</a>
-    <a href="https://www.instagram.com/jackdmen/" target="_blank" rel="noopener">INSTAGRAM</a>
+    <a href="#instagram" data-open="ig">INSTAGRAM</a>
   </nav>
 </header>
 <div class="tape" aria-hidden="true"></div>
@@ -518,11 +518,11 @@ document.documentElement.classList.add('gated');
 
   <a class="pat wide" href="https://www.patreon.com/c/Jackdmen" target="_blank" rel="noopener"><img src="img/pin-coach.webp" alt="" loading="lazy"><span class="pt"><small>New on Patreon</small><b>RED HOT MEN</b></span><i class="p18">18+</i><span class="pb">Join on Patreon →</span></a>
   <section class="feed ig" id="feed">
-    <h2>Posts</h2>
+    <h2>Social media</h2>
     <p class="zsub">Straight from Instagram, <a href="https://www.instagram.com/jackdmen/" target="_blank" rel="noopener">@jackdmen</a>.</p>
     <div id="igfeed"><behold-widget feed-id="nalMrdFzR71J6AuNHfVj"></behold-widget>
       <noscript><a class="btn" href="https://www.instagram.com/jackdmen/" target="_blank" rel="noopener">Follow @jackdmen →</a></noscript></div>
-    <p style="margin-top:1rem"><a class="btn" href="https://www.instagram.com/jackdmen/" target="_blank" rel="noopener">Follow @jackdmen →</a></p>
+    <p style="margin-top:1rem;display:flex;gap:.8rem;flex-wrap:wrap"><button class="btn" type="button" data-open="ig">Open the Instagram page</button><a class="btn" href="https://www.instagram.com/jackdmen/" target="_blank" rel="noopener">Follow @jackdmen →</a></p>
     <script>(() => {if(window.__bhldScript)return;window.__bhldScript=true;const d=document,s=d.createElement("script");s.type="module";s.src="https://w.behold.so/widget.js";setTimeout(()=>{d.head.append(s);},0);})();</script>
   </section>
 
@@ -629,7 +629,7 @@ document.documentElement.classList.add('gated');
     <nav class="links" aria-label="Footer">
       <a href="#top">JACKDMEN</a><a href="#report">FILE A REPORT</a><a href="#zine">TUNNEL</a><a href="#ruff">RUFF HAUS</a><a href="#novelas">NOVELAS</a><a href="#whatsnew">WHAT’S NEW</a><a href="#soon">COMING SOON</a><a href="#shop">SHOP</a><a href="#about">HISTORY</a><a href="#feed">POSTS</a><a href="#contact">CONTACT A REP</a>
     </nav>
-    <div class="links"><a href="#about">Privacy</a><a href="#about">Instagram</a><a href="#club">Billy Club</a></div>
+    <div class="links"><a href="#about">Privacy</a><a href="#instagram" data-open="ig">Instagram</a><a href="#club">Billy Club</a></div>
     <div class="legal">Copyright © 2026 JACKDMEN.COM. All models are 18 years old or older, of course. Questions: use the contact form above.</div>
   </div>
 </footer>
@@ -901,6 +901,12 @@ document.getElementById('sub').addEventListener('submit',function(e){
 
 <p class="end">&#9733; Ruff Haus &#9733; Strictly adults only &#9733;</p>
 </article></div></div>
+<div class="ov" id="igov" role="dialog" aria-modal="true" aria-label="Instagram"><div class="ovh"><b>Instagram</b><button class="btn" type="button" data-close>Close ✕</button></div><div class="in"><section class="feed ig">
+    <h2>Instagram</h2>
+    <p class="zsub">Straight from <a href="https://www.instagram.com/jackdmen/" target="_blank" rel="noopener">@jackdmen</a>.</p>
+    <behold-widget feed-id="nalMrdFzR71J6AuNHfVj"></behold-widget>
+    <p style="margin-top:1rem"><a class="btn" href="https://www.instagram.com/jackdmen/" target="_blank" rel="noopener">Follow @jackdmen →</a></p>
+  </section></div></div>
 <div class="ov" id="logov" role="dialog" aria-modal="true" aria-label="Captain's Log"><div class="ovh"><b>Captain&rsquo;s Log</b><button class="btn" type="button" data-close>Close ✕</button></div><div class="in">
 <a class="pat wide" href="https://www.patreon.com/c/Jackdmen" target="_blank" rel="noopener"><img src="img/pin-drill.webp" alt="" loading="lazy"><span class="pt"><small>Captain's orders</small><b>JOIN THE PATREON 18+</b></span><i class="p18">18+</i><span class="pb">Join on Patreon →</span></a>
 
@@ -1038,7 +1044,7 @@ window.addEventListener('resize',function(){if(R.classList.contains('on')&&want(
 <script>
 (function(){
 var root=document.documentElement,$=function(i){return document.getElementById(i)};
-var ov={pin:$('pinov'),game:$('gameov'),wn:$('wnov'),daddy:$('daddyov'),log:$('logov'),ruff:$('ruffov'),tun:$('tunov'),nov:$('novov'),hist:$('histov')},lb=$('lb'),cur=null,last=null;
+var ov={pin:$('pinov'),game:$('gameov'),wn:$('wnov'),daddy:$('daddyov'),log:$('logov'),ruff:$('ruffov'),tun:$('tunov'),nov:$('novov'),hist:$('histov'),ig:$('igov')},lb=$('lb'),cur=null,last=null;
 function openO(k){closeAll();last=document.activeElement;cur=ov[k];cur.classList.add('on');cur.scrollTop=0;root.classList.add('reading');if(k==='wn'){var v=$('neonv');if(v){v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){})}}}
 window.closeAllOv=function(){closeAll()};window.openOv=openO;
 function closeAll(){var rd=$('reader');if(rd)rd.classList.remove('on');var nv=$('neonv');if(nv)nv.pause();for(var k in ov)ov[k].classList.remove('on');lb.classList.remove('on');root.classList.remove('reading');cur=null;dd.classList.remove('open');ddb.setAttribute('aria-expanded','false')}
