@@ -564,7 +564,14 @@ body{padding-bottom:0}
 #gburst img{position:absolute;width:240vmax;max-width:none;height:auto;left:calc(50% - 240vmax*.451);top:calc(50% - 240vmax*.773*.409);transform-origin:45.1% 40.9%;animation:gspin 28s linear infinite}
 @keyframes gspin{to{transform:rotate(360deg)}}
 #flames{position:absolute;z-index:2;left:0;bottom:0;width:100%;height:30%;overflow:visible;pointer-events:none;background:none}
-#flames i{position:absolute;bottom:-3%;background:url(img/gate-flame.webp) center bottom/100% 100% no-repeat;transform-origin:50% 100%;animation:gflick 1s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(0,120,255,.8))}
+#flames i{position:absolute;bottom:-3%;background:url(img/gate-flame-blue.webp) center bottom/100% 100% no-repeat;filter:drop-shadow(0 0 8px rgba(0,120,255,.8))}
+#gate.dv #flames i{background-image:url(img/gate-flame-red.webp);filter:drop-shadow(0 0 8px rgba(255,60,0,.8))}
+#gate.dv #gburst img{filter:hue-rotate(48deg) saturate(1.2) brightness(1.05)}
+#gate.dv .gimg{mix-blend-mode:normal}
+#gate.dv .gtop{border-bottom-color:#e51c00}
+#gate.dv .gtop h1{color:#e51c00;text-shadow:0 0 18px rgba(229,28,0,.6),3px 3px 0 #000}
+#gate.dv .gbtn{border-color:#e51c00}
+#gate.dv .gyes{background:#e51c00}
 @keyframes gflick{0%,100%{transform:scale(1,1) skewX(0)}25%{transform:scale(.94,1.1) skewX(5deg)}50%{transform:scale(1.04,.92) skewX(-4deg)}75%{transform:scale(.96,1.07) skewX(3deg)}}
 .gin{position:absolute;inset:0;z-index:auto;pointer-events:none;max-width:none;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
 .gtop{background:#000;border-bottom:4px solid #2f56d9;width:100%;padding:.5rem 1rem .6rem;position:relative;z-index:4}
@@ -584,13 +591,15 @@ body{padding-bottom:0}
   <div id="flames" aria-hidden="true"></div>
   <div class="gin">
     <div class="gtop"><h1 id="gt">Adults only</h1><p id="gd">This site has adult content. Are you 18 or older?</p></div>
-    <img class="gimg" src="img/gate-guy.webp" alt="" width="1132" height="1300">
+    <img class="gimg" src="img/gate-guy.webp" alt="">
     <div class="gbtn"><button class="btn gyes" id="gyes" type="button">Yes</button><button class="btn gno" id="gno" type="button">No</button></div>
     <p class="gsorry" id="gsorry" role="status" aria-live="polite"></p>
   </div>
 </div>
 <script>
 document.documentElement.classList.add('gated');
+(function(){var v;try{v=localStorage.getItem('jdgate')==='dv'?'lt':'dv';localStorage.setItem('jdgate',v)}catch(e){v=Math.random()<.5?'dv':'lt'}
+if(v==='dv'){var g=document.getElementById('gate');g.classList.add('dv');g.querySelector('.gimg').src='img/gate-devil.webp'}})();
 </script>
 
 <a class="pside" href="https://www.patreon.com/c/Jackdmen" target="_blank" rel="noopener"><b>RED HOT</b> MEN <span class="pl">· 18+ · PATREON</span></a>
@@ -1263,7 +1272,7 @@ window.addEventListener('resize',function(){if(R.classList.contains('on')&&want(
   function build(){
     box.textContent='';var W=window.innerWidth,H=box.clientHeight||window.innerHeight*.6;
     function row(hh,step,op,z){var n=Math.ceil(W/step)+2;for(var i=0;i<n;i++){var f=document.createElement('i'),k=hh*(.8+Math.random()*.4);
-      f.style.cssText='height:'+k+'px;width:'+(k*.2333)+'px;left:'+(i*step-step*.5+(Math.random()-.5)*step*.5)+'px;opacity:'+op+';z-index:'+z+';animation-delay:-'+(Math.random()*1.2).toFixed(2)+'s;animation-duration:'+(.7+Math.random()*.6).toFixed(2)+'s;margin-bottom:'+(-Math.random()*6)+'%';box.appendChild(f)}}
+      f.style.cssText='visibility:hidden;height:'+k+'px;width:'+(k*.2333)+'px;left:'+(i*step-step*.5+(Math.random()-.5)*step*.5)+'px;opacity:'+op+';z-index:'+z+';animation-delay:-'+(Math.random()*1.2).toFixed(2)+'s;animation-duration:'+(.7+Math.random()*.6).toFixed(2)+'s;margin-bottom:'+(-Math.random()*6)+'%';box.appendChild(f);(function(f,d){setTimeout(function(){f.style.visibility='visible'},d)})(f,Math.random()*800)}}
     row(H*.8,Math.max(46,H*.2),1,1);
   }
   build();var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(build,150)});
