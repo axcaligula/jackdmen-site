@@ -566,7 +566,7 @@ body{padding-bottom:0}
 #flames{position:absolute;z-index:2;left:0;bottom:0;width:100%;height:30%;overflow:visible;pointer-events:none;background:none}
 #flames i{position:absolute;bottom:-3%;background:url(img/gate-flame-blue.webp) center bottom/100% 100% no-repeat;filter:drop-shadow(0 0 8px rgba(0,120,255,.8))}
 #gate.dv #flames i{background-image:url(img/gate-flame-red.webp);filter:drop-shadow(0 0 8px rgba(255,60,0,.8))}
-#gate.dv #gburst img{left:calc(50% - 120vmax);top:calc(50% - 120vmax);transform-origin:50% 50%;animation-duration:30s}
+#gate.dv #gburst img{left:calc(50% - 240vmax*.497);top:calc(50% - 240vmax*.773*.536);transform-origin:49.7% 53.6%;animation-duration:24s}
 #gate.dv .gimg{filter:none}
 #gate.dv .gimg{mix-blend-mode:normal}
 #gate.dv .gtop{border-bottom-color:#e51c00}
@@ -586,6 +586,13 @@ body{padding-bottom:0}
 @media (prefers-reduced-motion:reduce){#gburst img,#flames i{animation:none}}
 
 .lp .lpic.mm{background:#6b7a2f;transition:background-color .9s ease}
+
+/* gate: buttons under the guy */
+.gbtn{bottom:4vh!important;flex-wrap:nowrap!important;padding:.6rem .9rem!important;gap:.8rem}
+.gbtn .btn{min-width:6rem;font-size:1.35rem;padding:.55rem 1.3rem}
+.gin .gimg{bottom:calc(4vh + 92px)!important;height:max(200px,calc(100vh - 125px - 4vh - 92px - 8px))!important;max-height:900px}
+@supports(height:100dvh){.gin .gimg{height:max(200px,calc(100dvh - 125px - 4vh - 92px - 8px))!important}}
+@media (max-width:700px){.gin .gimg{height:max(200px,calc(100dvh - 118px - 4vh - 92px - 8px))!important}.gsorry{bottom:.4vh!important;font-size:.9rem}}
 </style>
 </head>
 <body>
