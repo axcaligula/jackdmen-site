@@ -566,7 +566,8 @@ body{padding-bottom:0}
 #flames{position:absolute;z-index:2;left:0;bottom:0;width:100%;height:30%;overflow:visible;pointer-events:none;background:none}
 #flames i{position:absolute;bottom:-3%;background:url(img/gate-flame-blue.webp) center bottom/100% 100% no-repeat;filter:drop-shadow(0 0 8px rgba(0,120,255,.8))}
 #gate.dv #flames i{background-image:url(img/gate-flame-red.webp);filter:drop-shadow(0 0 8px rgba(255,60,0,.8))}
-#gate.dv #gburst img{filter:hue-rotate(48deg) saturate(1.2) brightness(1.05)}
+#gate.dv #gburst img{left:calc(50% - 240vmax*.497);top:calc(50% - 240vmax*.773*.456);transform-origin:49.7% 45.6%;animation-duration:22s}
+#gate.dv .gimg{filter:drop-shadow(0 0 5px #fff)}
 #gate.dv .gimg{mix-blend-mode:normal}
 #gate.dv .gtop{border-bottom-color:#e51c00}
 #gate.dv .gtop h1{color:#e51c00;text-shadow:0 0 18px rgba(229,28,0,.6),3px 3px 0 #000}
@@ -599,7 +600,7 @@ body{padding-bottom:0}
 <script>
 document.documentElement.classList.add('gated');
 (function(){var v;try{v=localStorage.getItem('jdgate')==='dv'?'lt':'dv';localStorage.setItem('jdgate',v)}catch(e){v=Math.random()<.5?'dv':'lt'}
-if(v==='dv'){var g=document.getElementById('gate');g.classList.add('dv');g.querySelector('.gimg').src='img/gate-devil.webp'}})();
+if(v==='dv'){var g=document.getElementById('gate');g.classList.add('dv');g.querySelector('.gimg').src='img/gate-devil.webp';g.querySelector('#gburst img').src='img/gate-spiral.webp'}})();
 </script>
 
 <a class="pside" href="https://www.patreon.com/c/Jackdmen" target="_blank" rel="noopener"><b>RED HOT</b> MEN <span class="pl">· 18+ · PATREON</span></a>
