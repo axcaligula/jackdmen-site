@@ -584,6 +584,8 @@ body{padding-bottom:0}
 .gsorry{position:absolute;z-index:4;left:0;right:0;bottom:1.5vh;margin:0!important;text-shadow:0 2px 6px #000}
 @media (max-width:700px){.gimg{height:62vh}.gbtn{bottom:9vh}}
 @media (prefers-reduced-motion:reduce){#gburst img,#flames i{animation:none}}
+
+.lp .lpic.mm{background:#6b7a2f;transition:background-color .9s ease}
 </style>
 </head>
 <body>
@@ -1129,6 +1131,12 @@ document.getElementById('sub').addEventListener('submit',function(e){
 
 <p class="lead">Notes from the captain. New entries as they happen.</p>
 <div class="logfeed">
+<article class="lp"><header><img class="av" src="img/s-redstar.webp" alt=""><div><b>jackdmen</b><time datetime="2026-12-08T00:30:00-05:00">Dec 8, 2026 · 12:30 AM</time></div></header>
+<img class="lpic mm" src="img/log-mystery.webp" alt="Mystery Man: a shirtless man in a leather cap with a sash harness, armband, wristbands and leather pants, drawn in yellow, with the face left blank" loading="lazy">
+<p><b>Mystery Man.</b> Cap, strap, armband and no face. Who is he? The color keeps changing, so you tell me.</p></article>
+<article class="lp"><header><img class="av" src="img/s-redstar.webp" alt=""><div><b>jackdmen</b><time datetime="2026-12-08T00:25:00-05:00">Dec 8, 2026 · 12:25 AM</time></div></header>
+<div class="lpics"><img class="lpic" src="img/log-jersey1.webp" alt="Philadelphia Eagles jersey idea: a muscular football player in a helmet, cropped jersey and jockstrap, throwing a pass, in dark green" loading="lazy"><img class="lpic" src="img/log-jersey2.webp" alt="Philadelphia Eagles jersey idea: a muscular eagle mascot in a leather cap, chain, harness and jockstrap, in Eagles green" loading="lazy"></div>
+<p><b>Philly Eagles jersey ideas.</b> Two takes on the same city: the quarterback in dark green, and the leather eagle in kelly green. Which one gets the shirt?</p></article>
 <article class="lp"><header><img class="av" src="img/s-redstar.webp" alt=""><div><b>jackdmen</b><time datetime="2026-12-03T21:41:00-05:00">Dec 3, 2026 · 9:41 PM</time></div></header>
 <img class="lpic" src="img/log-smoke.webp" alt="Black and white ink portrait of a man with a swept-up pompadour and a cigarette in his mouth" loading="lazy">
 <p><b>Smoke Break.</b> Ink on white. One cigarette, no hurry.</p></article>
@@ -1391,5 +1399,10 @@ var sd=document.querySelector('.pside');if(sd){var w=document.createElement('div
 <script>(function(){var b=document.getElementById('rhtipb');if(!b)return;b.addEventListener('click',function(){var sel=document.getElementById('ct');if(sel){for(var i=0;i<sel.options.length;i++)if(sel.options[i].text.indexOf('Ruff Haus')>-1)sel.selectedIndex=i}var r=document.getElementById('report');if(r)r.scrollIntoView({behavior:'smooth'});setTimeout(function(){var m=document.getElementById('cm');if(m)m.focus({preventScroll:true})},500)})})();</script>
 <script>(function(){var bar=document.querySelector('.bar'),b=document.getElementById('burger');if(!b)return;b.addEventListener('click',function(){var o=bar.classList.toggle('navopen');b.setAttribute('aria-expanded',o);b.textContent=o?'✕ Close':'☰ Menu'});document.getElementById('mainnav').addEventListener('click',function(e){var t=e.target.closest('a,button');if(!t||t.id==='ddb')return;bar.classList.remove('navopen');b.setAttribute('aria-expanded','false');b.textContent='☰ Menu'})})();</script>
 <script>setTimeout(function(){var w=document.querySelector('#igfeed behold-widget'),fb=document.getElementById('igfb');if(!w||!fb)return;var ok=false;try{ok=w.getBoundingClientRect().height>80}catch(e){}if(!ok){fb.hidden=false;w.style.display='none'}},9000);</script>
+<script>
+(function(){var els=[].slice.call(document.querySelectorAll('.lpic.mm'));if(!els.length)return;var C=['#6b7a2f','#e8731a','#c4161c','#2b3fb5'],i=0;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+setInterval(function(){i=(i+1)%C.length;els.forEach(function(e){e.style.backgroundColor=C[i]})},2200)})();
+</script>
 </body>
 </html>
