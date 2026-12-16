@@ -1374,6 +1374,8 @@ window.addEventListener('resize',function(){if(R.classList.contains('on')&&want(
     bf.textContent='';var W=gb.clientWidth,h=Math.max(120,Math.min(210,window.innerHeight*.27)),step=h*.62,n=Math.max(3,Math.round(W/step));
     for(var i=0;i<n;i++){var f=document.createElement('i'),k=h*(.7+Math.random()*.5);
       var cx=W*(i+.5)/n;f.style.cssText='height:'+k+'px;width:'+(k*.2333)+'px;left:'+(cx-(k*.2333)/2+(Math.random()-.5)*8)+'px';bf.appendChild(f)}
+    for(var j=0;j<=n*2;j++){var g2=document.createElement('i'),kk=h*(.5+Math.random()*.25),cx2=W*(j/(n*2))+(Math.random()-.5)*10;
+      g2.style.cssText='height:'+kk+'px;width:'+(kk*.2333)+'px;left:'+(cx2-(kk*.2333)/2)+'px';bf.insertBefore(g2,bf.firstChild)}
   }
   if(gimg){gimg.addEventListener('load',function(){setTimeout(bar,30)});if(gimg.complete)setTimeout(bar,30)}
   var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){build();bar()},150)});
