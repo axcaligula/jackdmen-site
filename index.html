@@ -622,11 +622,14 @@ body{padding-bottom:0}
 #gate .gin .gbtn .bfl{position:absolute;left:0;right:0;bottom:calc(100% - 34px);height:0;pointer-events:none;z-index:1;overflow:visible}
 .bfl i{position:absolute;bottom:0;background:url(img/gate-flame-blue.webp) center bottom/100% 100% no-repeat;filter:drop-shadow(0 0 8px rgba(0,120,255,.8))}
 #gate.dv .bfl i{background-image:url(img/gate-flame-red.webp);filter:drop-shadow(0 0 8px rgba(255,60,0,.8))}
+
+/* gate (leather): denser, smaller sunburst rays */
+#gate:not(.dv) #gburst img{width:150vmax;left:calc(50% - 75vmax);top:calc(50% - 75vmax);transform-origin:50% 50%;animation-duration:40s}
 </style>
 </head>
 <body>
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt" aria-describedby="gd">
-  <div id="gburst" aria-hidden="true"><img src="img/gate-burst.webp" alt=""></div>
+  <div id="gburst" aria-hidden="true"><img src="img/gate-burst2.webp" alt=""></div>
   <div id="flames" aria-hidden="true"></div>
   <div class="gin">
     <div class="gtop"><h1 id="gt">Adults only</h1><p id="gd">This site has adult content. Are you 18 or older?</p></div>
