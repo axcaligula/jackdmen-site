@@ -1086,8 +1086,17 @@ document.getElementById('sub').addEventListener('submit',function(e){
 <a class="pat wide" href="https://www.patreon.com/c/Jackdmen" target="_blank" rel="noopener"><img src="img/pin-coach.webp" alt="" loading="lazy"><span class="pt"><small>Hotter on Patreon</small><b>RED HOT MEN 18+</b></span><i class="p18">18+</i><span class="pb">Join on Patreon →</span></a>
 <section class="zine">
     <h2 class="zt big" style="border:0;padding:0;margin:0 0 1rem">Comics</h2>
+    <div class="tn-ad rh nv" style="background:#6f8df0">
+      <button class="tn-pic" type="button" data-book="diamond" aria-label="Read Diamond in the Ruff"><img src="diamond/ad.jpg?v=1" alt="Title page of the comic Diamond in the Ruff: a mine cart heaped with diamonds and the line Fellas! Fellas! Fellas! Don't lay it on so thick! Awwww sha'dap!!"></button>
+      <div class="tn-txt">
+        <small>Comic · Ruff Haus #3 · Adults only</small>
+        <h2 class="zt big" style="border:0;padding:0;margin:0">Diamond in the <span class="hs">Ruff</span></h2>
+        <p>Down at the shaft: cigars, sweat and a whole lot of working men. Two pages from Ruff Haus Supplement #3, blurred here. Uncut and raw on Patreon.</p>
+        <div class="tn-btns"><button class="btn" type="button" data-book="diamond">Read now 18+</button><a class="btn alt pbtn" href="https://www.patreon.com/c/Jackdmen" target="_blank" rel="noopener">Uncut &amp; raw on Patreon →</a></div>
+      </div>
+    </div>
     <div class="tn-ad rh nv" style="background:#4a73e6">
-      <button class="tn-pic" type="button" data-book="novela" aria-label="Read Fire Island Queer Americano"><img src="novela/ad.jpg?v=1" alt="Page one of the comic Fire Island Queer Americano: a ferry pulling up to a dock, with the line I had arrived alone to the deserted island on the last ferry of the summer"></button>
+      <button class="tn-pic" type="button" data-book="novela" aria-label="Read Fire Island Queer Americano"><img src="novela/ad.jpg?v=2" alt="Page one of the comic Fire Island Queer Americano: a ferry pulling up to a dock, with the line I had arrived alone to the deserted island on the last ferry of the summer"></button>
       <div class="tn-txt">
         <small>Comic · 3 pages · Adults only</small>
         <h2 class="zt big" style="border:0;padding:0;margin:0">Fire Island <span class="hs">Queer</span> Americano</h2>
@@ -1307,7 +1316,7 @@ document.getElementById('sub').addEventListener('submit',function(e){
 (function(){
 var R=document.getElementById('reader'),st=document.getElementById('rdstage'),bk=document.getElementById('rdbook'),cnt=document.getElementById('rdcount');
 if(!R)return;
-var BKS={tunnel:{ar:'.647',P:28,dir:'tunnel',v:5,t:'TUNNEL · Police Issue',n:'TUNNEL Supplement #1 preview',a:'TUNNEL'},ruff:{ar:'.7',P:20,dir:'ruff',v:4,t:'RUFF HAUS · Supplement #1',n:'Ruff Haus Supplement #1 preview',a:'Ruff Haus'},ruff2:{ar:'.7',P:20,dir:'ruff2',v:3,t:'RUFF HAUS · Supplement #2',n:'Ruff Haus Supplement #2 preview',a:'Ruff Haus 2'},ruff3:{ar:'.762',P:12,dir:'ruff3',v:4,t:'RUFF HAUS · Supplement #3 · Exposed',n:'Ruff Haus Supplement #3 preview',a:'Ruff Haus 3'},novela:{ar:'.7',P:4,nb:1,dir:'novela',v:1,t:'NOVELAS · Fire Island Queer Americano',n:'Fire Island Queer Americano comic',a:'Fire Island Queer Americano'}},CUR=BKS.tunnel,P=28,mode='',i=0,last=null,root=document.documentElement;
+var BKS={tunnel:{ar:'.647',P:28,dir:'tunnel',v:5,t:'TUNNEL · Police Issue',n:'TUNNEL Supplement #1 preview',a:'TUNNEL'},ruff:{ar:'.7',P:20,dir:'ruff',v:4,t:'RUFF HAUS · Supplement #1',n:'Ruff Haus Supplement #1 preview',a:'Ruff Haus'},ruff2:{ar:'.7',P:20,dir:'ruff2',v:3,t:'RUFF HAUS · Supplement #2',n:'Ruff Haus Supplement #2 preview',a:'Ruff Haus 2'},ruff3:{ar:'.762',P:12,dir:'ruff3',v:4,t:'RUFF HAUS · Supplement #3 · Exposed',n:'Ruff Haus Supplement #3 preview',a:'Ruff Haus 3'},diamond:{ar:'.762',P:4,nb:1,dir:'diamond',v:1,t:'NOVELAS · Diamond in the Ruff',n:'Diamond in the Ruff comic',a:'Diamond in the Ruff'},novela:{ar:'.7',P:4,nb:1,dir:'novela',v:2,t:'NOVELAS · Fire Island Queer Americano',n:'Fire Island Queer Americano comic',a:'Fire Island Queer Americano'}},CUR=BKS.tunnel,P=28,mode='',i=0,last=null,root=document.documentElement;
 function src(n){return CUR.dir+'/p-'+(n<10?'0':'')+n+'.jpg?v='+CUR.v}
 function face(n,cls){return '<div class="rd-face '+cls+'"><img data-s="'+src(n)+'" alt="'+CUR.a+' page '+n+'"></div>'}
 function build(m){mode=m;st.classList.toggle('one',m==='one');var h='',k;
@@ -1323,13 +1332,13 @@ function z(){var L=[].slice.call(bk.children),n=L.length;
   else{bk.style.transform='none';cnt.textContent=i===0?'Cover':'Page '+(i+1)+' / '+P}}
 var SER=['ruff','ruff2','ruff3'];
 function curKey(){for(var k in BKS)if(BKS[k]===CUR)return k;return 'tunnel'}
-function setBook(k,toEnd){CUR=BKS[k];P=CUR.P;R.style.setProperty('--ar',CUR.ar);R.setAttribute('aria-label',CUR.n);document.querySelector('.rd-top b').textContent=CUR.t;document.getElementById('rdnote').hidden=CUR!==BKS.ruff;document.getElementById('rdbuy').style.display=CUR===BKS.novela?'none':'';document.getElementById('rdbuy').href=CUR===BKS.tunnel?'https://jackdmen.storenvy.com/products/37084711-tunnel-zine-1-police-issue':'https://jackdmen.storenvy.com/';i=0;build(want());if(toEnd){i=max();z()}ends()}
+function setBook(k,toEnd){CUR=BKS[k];P=CUR.P;R.style.setProperty('--ar',CUR.ar);R.setAttribute('aria-label',CUR.n);document.querySelector('.rd-top b').textContent=CUR.t;document.getElementById('rdnote').hidden=CUR!==BKS.ruff;document.getElementById('rdbuy').style.display=(CUR===BKS.novela||CUR===BKS.diamond)?'none':'';document.getElementById('rdbuy').href=CUR===BKS.tunnel?'https://jackdmen.storenvy.com/products/37084711-tunnel-zine-1-police-issue':'https://jackdmen.storenvy.com/';i=0;build(want());if(toEnd){i=max();z()}ends()}
 function ends(){var k=curKey(),n=SER.indexOf(k),atEnd=i>=max()&&(n<0||n===SER.length-1),atStart=i===0&&(n<=0);document.getElementById('rdend').hidden=!atEnd;document.getElementById('rdnext').disabled=atEnd;document.getElementById('rdprev').disabled=atStart}
 function go(d){var k=curKey(),n=SER.indexOf(k);
   if(n>=0){if(d>0&&i>=max()&&n<SER.length-1){setBook(SER[n+1],false);return}if(d<0&&i===0&&n>0){setBook(SER[n-1],true);return}}
   i=Math.max(0,Math.min(max(),i+d));z();ends();if(typeof lens!=='undefined')lens.style.display='none'}
 function want(){return 'two'}
-function open(k){if(window.closeAllOv)window.closeAllOv();CUR=BKS[typeof k==='string'?k:'tunnel'];P=CUR.P;R.style.setProperty('--ar',CUR.ar);R.setAttribute('aria-label',CUR.n);document.querySelector('.rd-top b').textContent=CUR.t;document.getElementById('rdnote').hidden=CUR!==BKS.ruff;document.getElementById('rdbuy').style.display=CUR===BKS.novela?'none':'';document.getElementById('rdbuy').href=CUR===BKS.tunnel?'https://jackdmen.storenvy.com/products/37084711-tunnel-zine-1-police-issue':'https://jackdmen.storenvy.com/';last=document.activeElement;i=0;build(want());ends();R.classList.add('on');root.classList.add('reading');document.getElementById('rdclose').focus()}
+function open(k){if(window.closeAllOv)window.closeAllOv();CUR=BKS[typeof k==='string'?k:'tunnel'];P=CUR.P;R.style.setProperty('--ar',CUR.ar);R.setAttribute('aria-label',CUR.n);document.querySelector('.rd-top b').textContent=CUR.t;document.getElementById('rdnote').hidden=CUR!==BKS.ruff;document.getElementById('rdbuy').style.display=(CUR===BKS.novela||CUR===BKS.diamond)?'none':'';document.getElementById('rdbuy').href=CUR===BKS.tunnel?'https://jackdmen.storenvy.com/products/37084711-tunnel-zine-1-police-issue':'https://jackdmen.storenvy.com/';last=document.activeElement;i=0;build(want());ends();R.classList.add('on');root.classList.add('reading');document.getElementById('rdclose').focus()}
 function close(){R.classList.remove('on');if(!document.querySelector('.ov.on'))root.classList.remove('reading');if(last&&last.focus)last.focus()}
 document.getElementById('tnopen').addEventListener('click',function(){open('tunnel')});
 document.getElementById('tnopen2').addEventListener('click',function(){open('tunnel')});
