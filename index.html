@@ -627,6 +627,14 @@ body{padding-bottom:0}
 #gate:not(.dv) #gburst img{width:150vmax;left:calc(50% - 75vmax);top:calc(50% - 75vmax);transform-origin:50% 50%;animation-duration:40s}
 
 .tn-ad .tn-pic img[src^="novela/ad"]{object-position:50% 0}
+
+/* headshots */
+#headov .pins .pf .gb{left:19%;top:9%;width:62%;height:80.2%}
+#headov .pins .pf .gb .pic{object-fit:contain;background:#fff}
+#headov .pins .pf.raw{background:none;border:0;box-shadow:none}
+#headov .pins .pf.raw::after{display:none}
+#headov .pins .pf.raw .gb{left:0;top:0;width:100%;height:100%;border:4px solid var(--black);box-shadow:6px 6px 0 var(--black)}
+#headov .pins .pf.raw .gb .pic{object-fit:cover}
 </style>
 </head>
 <body>
@@ -1300,7 +1308,15 @@ document.getElementById('sub').addEventListener('submit',function(e){
 <div class="ov" id="headov" role="dialog" aria-modal="true" aria-label="Headshots"><div class="ovh"><b>Headshots</b><button class="btn" type="button" data-close>Close ✕</button></div><div class="in">
 <p class="lead">Hot actor men, headshots only. Tap one to see it big.</p><div class="pins">
 <figure class="g"><div class="pf"><button class="gb" type="button" data-t="Grey Suit" data-b="Headshot 01. Striped tie, tired eyes, and nowhere to be." data-src="img/head-suit.webp"><img class="pic" src="img/head-suit.webp" alt="Flat grey comic-style headshot of a man in a dark suit, white shirt and striped tie" loading="lazy"></button></div><figcaption>Grey Suit</figcaption></figure>
-<div class="soon">Headshot 02<br>coming soon</div></div></div></div>
+<figure class="g"><div class="pf raw"><button class="gb" type="button" data-t="Officer" data-b="Headshot 02. Cap, wings and a look that says report to the office." data-src="img/head-officer.webp" data-raw="1"><img class="pic" src="img/head-officer.webp" alt="Illustrated headshot of a US Army Air Forces officer in a peaked cap and uniform, in black and white on a blue JACKDMEN pattern" loading="lazy"></button></div><figcaption>Officer</figcaption></figure>
+<figure class="g"><div class="pf"><button class="gb" type="button" data-t="Green Cap" data-b="Headshot 03. Salt and pepper stubble, a heavy green coat and one eye on you." data-src="img/head-greencap.webp"><img class="pic" src="img/head-greencap.webp" alt="Colour headshot of a bearded man in a green cap and green coat on a red panel" loading="lazy"></button></div><figcaption>Green Cap</figcaption></figure>
+<figure class="g"><div class="pf"><button class="gb" type="button" data-t="Greaser" data-b="Headshot 04. Pompadour, zip-up jacket and a lip curl." data-src="img/head-greaser.webp"><img class="pic" src="img/head-greaser.webp" alt="Black and white headshot of a man with a pompadour in a zip-up leather jacket" loading="lazy"></button></div><figcaption>Greaser</figcaption></figure>
+<figure class="g"><div class="pf"><button class="gb" type="button" data-t="Boutonniere" data-b="Headshot 05. Double-breasted, leaning in and smiling about it." data-src="img/head-boutonniere.webp"><img class="pic" src="img/head-boutonniere.webp" alt="Line drawing of a smiling man in a double-breasted suit with a flower on the lapel, leaning on one hand" loading="lazy"></button></div><figcaption>Boutonniere</figcaption></figure>
+<figure class="g"><div class="pf"><button class="gb" type="button" data-t="Shadow" data-b="Headshot 06. Half the face in the dark, the good half." data-src="img/head-shadow.webp"><img class="pic" src="img/head-shadow.webp" alt="Black ink headshot of a man with swept-back hair, one side of his face in shadow, in a suit and tie" loading="lazy"></button></div><figcaption>Shadow</figcaption></figure>
+<figure class="g"><div class="pf"><button class="gb" type="button" data-t="Smoke Break" data-b="Headshot 07. Messy hair, heavy eyes and a cigarette hanging off his lip." data-src="img/head-smoke.webp"><img class="pic" src="img/head-smoke.webp" alt="Scratchy black and white headshot of a man with tousled hair and a cigarette in his mouth" loading="lazy"></button></div><figcaption>Smoke Break</figcaption></figure>
+<figure class="g"><div class="pf"><button class="gb" type="button" data-t="Tweed" data-b="Headshot 08. Open collar, chest hair and a ruffled tweed jacket inside a pinstripe frame." data-src="img/head-tweed.webp"><img class="pic" src="img/head-tweed.webp" alt="Black and white drawing of a man in a tweed jacket and open collar inside an ornate pinstripe frame" loading="lazy"></button></div><figcaption>Tweed</figcaption></figure>
+<figure class="g"><div class="pf"><button class="gb" type="button" data-t="Dress Greys" data-b="Headshot 09. Dress uniform, steady eyes and a grey backdrop." data-src="img/head-uniform.webp"><img class="pic" src="img/head-uniform.webp" alt="Grey comic-style headshot of a man in a dark military uniform and tie" loading="lazy"></button></div><figcaption>Dress Greys</figcaption></figure>
+<div class="soon">Headshot 10<br>coming soon</div></div></div></div>
 <div class="ov" id="gameov" role="dialog" aria-modal="true" aria-label="Make your leather man"><div class="ovh"><b>Make your leather man</b><button class="btn" type="button" data-close>Close ✕</button></div><div class="in"><p class="lead">Tap a piece to put it on or take it off.</p>
 <div class="mk"><div class="stage" id="stage"><img src="game/base.webp" alt="" id="mkbase"><img class="ly" data-k="boots" src="game/boots.webp" alt=""><img class="ly" data-k="jock" src="game/jock.webp" alt=""><img class="ly" data-k="harness" src="game/harness.webp" alt=""><img class="ly" data-k="arms" src="game/arms.webp" alt=""><img class="ly" data-k="cuffs" src="game/cuffs.webp" alt=""><img class="ly" data-k="hood" src="game/hood.webp" alt=""></div>
 <div class="ctl"><h3>Gear</h3>
@@ -1439,7 +1455,7 @@ var g=document.querySelector('[data-close-go]');if(g)g.addEventListener('click',
 var w=$('wnzine');if(w)w.addEventListener('click',function(){var a=$('tnopen');if(a)a.click()});
 var gbs=[].slice.call(document.querySelectorAll('.gb')),gi=0,LST=[];
 var PATBG='#2b33ab url(img/bluepat.webp) 0 0/200px auto';
-function postItem(b){return {imgs:[{s:b.getAttribute('data-src'),a:b.querySelector('img').alt}],bg:'',t:b.getAttribute('data-t'),b:b.getAttribute('data-b'),shop:!b.closest('#headov'),pin:!!b.closest('#pinov,#headov')}}
+function postItem(b){return {imgs:[{s:b.getAttribute('data-src'),a:b.querySelector('img').alt}],bg:'',t:b.getAttribute('data-t'),b:b.getAttribute('data-b'),shop:!b.closest('#headov'),pin:!!b.closest('#pinov,#headov')&&!b.hasAttribute('data-raw')}}
 function cardItem(c){var im=[].slice.call(c.querySelectorAll('.ci img')).map(function(x){return {s:x.getAttribute('src'),a:x.alt}});
   var eg=c.classList.contains('eagle'),bg=eg?'':(c.querySelector('.ci.poster')?'#e6e3df':c.querySelector('.ci img[src*="s-spa"]')?'#92c1f0':c.querySelector('.ci img[src*="s-juicy"]')?'#4a73e6':c.querySelector('.ci.dk')?'#04060d':c.querySelector('.ci.ys')?'#c3b800 url(img/yelpat2.webp) center/cover':PATBG);
   var h=c.querySelector('h3'),p=c.querySelector('p'),sm=c.querySelector('small');
