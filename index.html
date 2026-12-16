@@ -653,7 +653,7 @@ if(v==='dv'){var g=document.getElementById('gate');g.classList.add('dv');g.query
   <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="mainnav">☰ Menu</button>
   <nav aria-label="Main" id="mainnav">
     <div class="dd" id="dd"><button type="button" id="ddb" aria-haspopup="true" aria-expanded="false">JACKDMEN ▾</button>
-      <div class="menu" role="menu"><a href="#top" role="menuitem">Home</a><a href="#report" role="menuitem">File a report</a><button type="button" data-open="pin" role="menuitem">Pin-Ups</button><button type="button" data-open="game" role="menuitem">Make your leather man</button></div></div>
+      <div class="menu" role="menu"><a href="#top" role="menuitem">Home</a><a href="#report" role="menuitem">File a report</a><button type="button" data-open="pin" role="menuitem">Pin-Ups</button><button type="button" data-open="head" role="menuitem">Headshots</button><button type="button" data-open="game" role="menuitem">Make your leather man</button></div></div>
     <a class="nred" href="#whatsnew">WHAT’S NEW</a>
     <a class="nyel" href="#soon" data-open="soon">COMING SOON</a>
     <a class="nora" href="#log" data-open="log">CAPTAIN&rsquo;S LOG</a>
@@ -1199,9 +1199,6 @@ document.getElementById('sub').addEventListener('submit',function(e){
 <article class="lp"><header><img class="av" src="img/s-redstar.webp" alt=""><div><b>jackdmen</b><time datetime="2026-12-12T17:09:00-05:00">Dec 12, 2026 · 5:09 PM</time></div></header>
 <img class="lpic" src="img/log-beer.webp" alt="A hairy muscular man in a cut-off denim vest and jeans raising a mug of beer, against a rainbow glitter background" loading="lazy">
 <p><b>Cheers.</b> Denim vest, a full mug and a rainbow of glitter behind him.</p></article>
-<article class="lp"><header><img class="av" src="img/s-redstar.webp" alt=""><div><b>jackdmen</b><time datetime="2026-12-12T17:08:00-05:00">Dec 12, 2026 · 5:08 PM</time></div></header>
-<img class="lpic" src="img/log-suit.webp" alt="Flat grey comic-style portrait of a man in a dark suit, white shirt and striped tie" loading="lazy">
-<p><b>Grey Suit.</b> Striped tie, tired eyes, and nowhere to be.</p></article>
 <article class="lp"><header><img class="av" src="img/s-redstar.webp" alt=""><div><b>jackdmen</b><time datetime="2026-12-12T17:07:00-05:00">Dec 12, 2026 · 5:07 PM</time></div></header>
 <img class="lpic" src="img/log-door.webp" alt="A hallway with a bench, a service window and a red door with a sign reading Do not open door until bell rings" loading="lazy">
 <p><b>Waiting Room.</b> Do not open the door until the bell rings.</p></article>
@@ -1300,6 +1297,10 @@ document.getElementById('sub').addEventListener('submit',function(e){
 <figure class="g"><div class="pf"><button class="gb" type="button" data-t="Coach" data-b="Pin-up 02. Whistle, jock and tube socks." data-src="img/pin-coach.webp"><img class="pic" src="img/pin-coach.webp" alt="Pin-up: a muscular hairy coach in a yellow COACH crop top, ball cap and whistle, adjusting a white jock strap, red sneakers and yellow tube socks" loading="lazy"></button></div><figcaption>Coach</figcaption></figure>
 <figure class="g"><div class="pf"><button class="gb" type="button" data-t="Bench day" data-b="Pin-up 03. Silver daddy, dumbbell and a glare over the shoulder." data-src="img/pin-bench.webp"><img class="pic" src="img/pin-bench.webp" alt="Pin-up: a white-haired bearded muscle man on a gym bench curling a dumbbell in a green JACKDMEN tank top, looking back over his shoulder" loading="lazy"></button></div><figcaption>Bench day</figcaption></figure>
 <div class="soon">Pin-up 04<br>coming soon</div></div></div></div>
+<div class="ov" id="headov" role="dialog" aria-modal="true" aria-label="Headshots"><div class="ovh"><b>Headshots</b><button class="btn" type="button" data-close>Close ✕</button></div><div class="in">
+<p class="lead">Hot actor men, headshots only. Tap one to see it big.</p><div class="pins">
+<figure class="g"><div class="pf"><button class="gb" type="button" data-t="Grey Suit" data-b="Headshot 01. Striped tie, tired eyes, and nowhere to be." data-src="img/head-suit.webp"><img class="pic" src="img/head-suit.webp" alt="Flat grey comic-style headshot of a man in a dark suit, white shirt and striped tie" loading="lazy"></button></div><figcaption>Grey Suit</figcaption></figure>
+<div class="soon">Headshot 02<br>coming soon</div></div></div></div>
 <div class="ov" id="gameov" role="dialog" aria-modal="true" aria-label="Make your leather man"><div class="ovh"><b>Make your leather man</b><button class="btn" type="button" data-close>Close ✕</button></div><div class="in"><p class="lead">Tap a piece to put it on or take it off.</p>
 <div class="mk"><div class="stage" id="stage"><img src="game/base.webp" alt="" id="mkbase"><img class="ly" data-k="boots" src="game/boots.webp" alt=""><img class="ly" data-k="jock" src="game/jock.webp" alt=""><img class="ly" data-k="harness" src="game/harness.webp" alt=""><img class="ly" data-k="arms" src="game/arms.webp" alt=""><img class="ly" data-k="cuffs" src="game/cuffs.webp" alt=""><img class="ly" data-k="hood" src="game/hood.webp" alt=""></div>
 <div class="ctl"><h3>Gear</h3>
@@ -1405,7 +1406,7 @@ window.addEventListener('resize',function(){if(R.classList.contains('on')&&want(
 <script>
 (function(){
 var root=document.documentElement,$=function(i){return document.getElementById(i)};
-var ov={pin:$('pinov'),game:$('gameov'),wn:$('wnov'),soon:$('soonov'),daddy:$('daddyov'),log:$('logov'),ruff:$('ruffov'),tun:$('tunov'),nov:$('novov'),hist:$('histov'),ig:$('igov')},lb=$('lb'),cur=null,last=null;
+var ov={pin:$('pinov'),head:$('headov'),game:$('gameov'),wn:$('wnov'),soon:$('soonov'),daddy:$('daddyov'),log:$('logov'),ruff:$('ruffov'),tun:$('tunov'),nov:$('novov'),hist:$('histov'),ig:$('igov')},lb=$('lb'),cur=null,last=null;
 function openO(k){closeAll();last=document.activeElement;cur=ov[k];cur.classList.add('on');cur.scrollTop=0;root.classList.add('reading');if(k==='wn'){var v=$('neonv');if(v){v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){})}}}
 window.closeAllOv=function(){closeAll()};window.openOv=openO;
 function closeAll(){var rd=$('reader');if(rd)rd.classList.remove('on');var nv=$('neonv');if(nv)nv.pause();for(var k in ov)ov[k].classList.remove('on');lb.classList.remove('on');root.classList.remove('reading');cur=null;dd.classList.remove('open');ddb.setAttribute('aria-expanded','false')}
@@ -1438,7 +1439,7 @@ var g=document.querySelector('[data-close-go]');if(g)g.addEventListener('click',
 var w=$('wnzine');if(w)w.addEventListener('click',function(){var a=$('tnopen');if(a)a.click()});
 var gbs=[].slice.call(document.querySelectorAll('.gb')),gi=0,LST=[];
 var PATBG='#2b33ab url(img/bluepat.webp) 0 0/200px auto';
-function postItem(b){return {imgs:[{s:b.getAttribute('data-src'),a:b.querySelector('img').alt}],bg:'',t:b.getAttribute('data-t'),b:b.getAttribute('data-b'),shop:true,pin:!!b.closest('#pinov')}}
+function postItem(b){return {imgs:[{s:b.getAttribute('data-src'),a:b.querySelector('img').alt}],bg:'',t:b.getAttribute('data-t'),b:b.getAttribute('data-b'),shop:!b.closest('#headov'),pin:!!b.closest('#pinov,#headov')}}
 function cardItem(c){var im=[].slice.call(c.querySelectorAll('.ci img')).map(function(x){return {s:x.getAttribute('src'),a:x.alt}});
   var eg=c.classList.contains('eagle'),bg=eg?'':(c.querySelector('.ci.poster')?'#e6e3df':c.querySelector('.ci img[src*="s-spa"]')?'#92c1f0':c.querySelector('.ci img[src*="s-juicy"]')?'#4a73e6':c.querySelector('.ci.dk')?'#04060d':c.querySelector('.ci.ys')?'#c3b800 url(img/yelpat2.webp) center/cover':PATBG);
   var h=c.querySelector('h3'),p=c.querySelector('p'),sm=c.querySelector('small');
@@ -1452,7 +1453,7 @@ function show(list,n){if(n<0||n>=list.length)return;egStop();$('lbimg').style.tr
   $('lbimg').parentNode.classList.toggle('two',!!it.imgs[1]);if(it.imgs[1]){b2.src=it.imgs[1].s;b2.alt=it.imgs[1].a;b2.hidden=false;b2.style.background=it.bg}else{b2.hidden=true}
   $('lbt').textContent=it.t;$('lbb').textContent=it.b;$('lbshop').style.display=it.shop?'':'none';
   lb.classList.add('on');root.classList.add('reading');if(it.eg)egStart()}
-var GR={};gbs.forEach(function(b){var k=b.closest('#pinov')?'p':'o';(GR[k]=GR[k]||[]).push(b)});
+var GR={};gbs.forEach(function(b){var k=b.closest('#pinov')?'p':b.closest('#headov')?'h':'o';(GR[k]=GR[k]||[]).push(b)});
 Object.keys(GR).forEach(function(k){var L2=GR[k].map(postItem);GR[k].forEach(function(b,n){b.addEventListener('click',function(){show(L2,n)})})});
 var cards=[].slice.call(document.querySelectorAll('#wnlist .card')).filter(function(c){return !c.querySelector('#wnzine')}),CI=cards.map(cardItem);
 cards.forEach(function(c,n){var h=c.querySelector('.ci'),t=c.querySelector('h3');[h,t].forEach(function(e){if(!e)return;e.classList.add('clk');e.setAttribute('tabindex','0');e.setAttribute('role','button');
