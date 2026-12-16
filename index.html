@@ -615,9 +615,11 @@ body{padding-bottom:0}
 #gate .gin .gsorry{position:relative!important;bottom:auto!important;flex:0 0 auto;min-height:0}
 
 /* gate: button bar as wide as the design, with flames rising off it */
-#gate .gin .gbtn{width:var(--bw,auto);box-sizing:border-box;flex-wrap:nowrap!important;justify-content:stretch;z-index:4}
+#gate .gin .gbtn{width:var(--bw,auto);box-sizing:border-box;flex-wrap:nowrap!important;justify-content:stretch;z-index:4;background:none!important;border-color:transparent!important}
+#gate .gin .gbtn::before{content:"";position:absolute;inset:0;background:#000;border:4px solid #2f56d9;z-index:2;pointer-events:none}
+#gate.dv .gin .gbtn::before{border-color:#e51c00}
 #gate .gin .gbtn .btn{flex:1 1 0;min-width:0!important;position:relative;z-index:6}
-#gate .gin .gbtn .bfl{position:absolute;left:-4px;right:-4px;bottom:calc(100% - 6px);height:0;pointer-events:none;z-index:5;overflow:visible}
+#gate .gin .gbtn .bfl{position:absolute;left:0;right:0;bottom:calc(100% - 34px);height:0;pointer-events:none;z-index:1;overflow:visible}
 .bfl i{position:absolute;bottom:0;background:url(img/gate-flame-blue.webp) center bottom/100% 100% no-repeat;filter:drop-shadow(0 0 8px rgba(0,120,255,.8))}
 #gate.dv .bfl i{background-image:url(img/gate-flame-red.webp);filter:drop-shadow(0 0 8px rgba(255,60,0,.8))}
 </style>
@@ -1305,7 +1307,7 @@ document.getElementById('sub').addEventListener('submit',function(e){
 (function(){
 var R=document.getElementById('reader'),st=document.getElementById('rdstage'),bk=document.getElementById('rdbook'),cnt=document.getElementById('rdcount');
 if(!R)return;
-var BKS={tunnel:{ar:'.647',P:28,dir:'tunnel',v:5,t:'TUNNEL · Police Issue',n:'TUNNEL Supplement #1 preview',a:'TUNNEL'},ruff:{ar:'.7',P:20,dir:'ruff',v:3,t:'RUFF HAUS · Supplement #1',n:'Ruff Haus Supplement #1 preview',a:'Ruff Haus'},ruff2:{ar:'.7',P:20,dir:'ruff2',v:2,t:'RUFF HAUS · Supplement #2',n:'Ruff Haus Supplement #2 preview',a:'Ruff Haus 2'},ruff3:{ar:'.762',P:12,dir:'ruff3',v:3,t:'RUFF HAUS · Supplement #3 · Exposed',n:'Ruff Haus Supplement #3 preview',a:'Ruff Haus 3'},novela:{ar:'.7',P:4,nb:1,dir:'novela',v:1,t:'NOVELAS · Fire Island Queer Americano',n:'Fire Island Queer Americano comic',a:'Fire Island Queer Americano'}},CUR=BKS.tunnel,P=28,mode='',i=0,last=null,root=document.documentElement;
+var BKS={tunnel:{ar:'.647',P:28,dir:'tunnel',v:5,t:'TUNNEL · Police Issue',n:'TUNNEL Supplement #1 preview',a:'TUNNEL'},ruff:{ar:'.7',P:20,dir:'ruff',v:4,t:'RUFF HAUS · Supplement #1',n:'Ruff Haus Supplement #1 preview',a:'Ruff Haus'},ruff2:{ar:'.7',P:20,dir:'ruff2',v:3,t:'RUFF HAUS · Supplement #2',n:'Ruff Haus Supplement #2 preview',a:'Ruff Haus 2'},ruff3:{ar:'.762',P:12,dir:'ruff3',v:4,t:'RUFF HAUS · Supplement #3 · Exposed',n:'Ruff Haus Supplement #3 preview',a:'Ruff Haus 3'},novela:{ar:'.7',P:4,nb:1,dir:'novela',v:1,t:'NOVELAS · Fire Island Queer Americano',n:'Fire Island Queer Americano comic',a:'Fire Island Queer Americano'}},CUR=BKS.tunnel,P=28,mode='',i=0,last=null,root=document.documentElement;
 function src(n){return CUR.dir+'/p-'+(n<10?'0':'')+n+'.jpg?v='+CUR.v}
 function face(n,cls){return '<div class="rd-face '+cls+'"><img data-s="'+src(n)+'" alt="'+CUR.a+' page '+n+'"></div>'}
 function build(m){mode=m;st.classList.toggle('one',m==='one');var h='',k;
@@ -1369,9 +1371,9 @@ window.addEventListener('resize',function(){if(R.classList.contains('on')&&want(
     if(!gimg||!gb||!gimg.naturalWidth)return;
     var w=Math.min(gimg.clientWidth,gimg.clientHeight*gimg.naturalWidth/gimg.naturalHeight);
     if(w<200)return;gb.style.setProperty('--bw',Math.round(w)+'px');
-    bf.textContent='';var W=gb.clientWidth,h=Math.max(55,Math.min(120,window.innerHeight*.13)),step=Math.max(30,h*.42),n=Math.ceil(W/step)+1;
+    bf.textContent='';var W=gb.clientWidth,h=Math.max(120,Math.min(210,window.innerHeight*.27)),step=h*.62,n=Math.max(3,Math.round(W/step));
     for(var i=0;i<n;i++){var f=document.createElement('i'),k=h*(.7+Math.random()*.5);
-      f.style.cssText='height:'+k+'px;width:'+(k*.2333)+'px;left:'+(i*step-(k*.2333)/2+(Math.random()-.5)*step*.4)+'px;margin-bottom:'+(-Math.random()*4)+'px';bf.appendChild(f)}
+      var cx=W*(i+.5)/n;f.style.cssText='height:'+k+'px;width:'+(k*.2333)+'px;left:'+(cx-(k*.2333)/2+(Math.random()-.5)*8)+'px';bf.appendChild(f)}
   }
   if(gimg){gimg.addEventListener('load',function(){setTimeout(bar,30)});if(gimg.complete)setTimeout(bar,30)}
   var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){build();bar()},150)});
