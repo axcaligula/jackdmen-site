@@ -613,6 +613,13 @@ body{padding-bottom:0}
 #gate .gin .gimg{position:relative!important;left:auto!important;bottom:auto!important;transform:none!important;flex:1 1 0;min-height:0;height:auto!important;max-height:none!important;width:auto!important;max-width:100%;object-fit:contain;object-position:center bottom;margin:0!important}
 #gate .gin .gbtn{position:relative!important;left:auto!important;bottom:auto!important;transform:none!important;flex:0 0 auto;margin:0!important}
 #gate .gin .gsorry{position:relative!important;bottom:auto!important;flex:0 0 auto;min-height:0}
+
+/* gate: button bar as wide as the design, with flames rising off it */
+#gate .gin .gbtn{width:var(--bw,auto);box-sizing:border-box;flex-wrap:nowrap!important;justify-content:stretch;z-index:4}
+#gate .gin .gbtn .btn{flex:1 1 0;min-width:0!important;position:relative;z-index:6}
+#gate .gin .gbtn .bfl{position:absolute;left:-4px;right:-4px;bottom:calc(100% - 6px);height:0;pointer-events:none;z-index:5;overflow:visible}
+.bfl i{position:absolute;bottom:0;background:url(img/gate-flame-blue.webp) center bottom/100% 100% no-repeat;filter:drop-shadow(0 0 8px rgba(0,120,255,.8))}
+#gate.dv .bfl i{background-image:url(img/gate-flame-red.webp);filter:drop-shadow(0 0 8px rgba(255,60,0,.8))}
 </style>
 </head>
 <body>
@@ -622,7 +629,7 @@ body{padding-bottom:0}
   <div class="gin">
     <div class="gtop"><h1 id="gt">Adults only</h1><p id="gd">This site has adult content. Are you 18 or older?</p></div>
     <img class="gimg" src="img/gate-guy.webp" alt="">
-    <div class="gbtn"><button class="btn gyes" id="gyes" type="button">Yes</button><button class="btn gno" id="gno" type="button">No</button></div>
+    <div class="gbtn"><div class="bfl" aria-hidden="true"></div><button class="btn gyes" id="gyes" type="button">Yes</button><button class="btn gno" id="gno" type="button">No</button></div>
     <p class="gsorry" id="gsorry" role="status" aria-live="polite"></p>
   </div>
 </div>
@@ -1356,7 +1363,18 @@ window.addEventListener('resize',function(){if(R.classList.contains('on')&&want(
       f.style.cssText='visibility:hidden;height:'+k+'px;width:'+(k*.2333)+'px;left:'+(i*step-step*.5+(Math.random()-.5)*step*.5)+'px;opacity:'+op+';z-index:'+z+';animation-delay:-'+(Math.random()*1.2).toFixed(2)+'s;animation-duration:'+(.7+Math.random()*.6).toFixed(2)+'s;margin-bottom:'+(-Math.random()*6)+'%';box.appendChild(f);(function(f,d){setTimeout(function(){f.style.visibility='visible'},d)})(f,Math.random()*800)}}
     row(H*.8,Math.max(46,H*.2),1,1);
   }
-  build();var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(build,150)});
+  build();
+  var gimg=g.querySelector('.gimg'),gb=g.querySelector('.gbtn'),bf=g.querySelector('.bfl');
+  function bar(){
+    if(!gimg||!gb||!gimg.naturalWidth)return;
+    var w=Math.min(gimg.clientWidth,gimg.clientHeight*gimg.naturalWidth/gimg.naturalHeight);
+    if(w<200)return;gb.style.setProperty('--bw',Math.round(w)+'px');
+    bf.textContent='';var W=gb.clientWidth,h=Math.max(55,Math.min(120,window.innerHeight*.13)),step=Math.max(30,h*.42),n=Math.ceil(W/step)+1;
+    for(var i=0;i<n;i++){var f=document.createElement('i'),k=h*(.7+Math.random()*.5);
+      f.style.cssText='height:'+k+'px;width:'+(k*.2333)+'px;left:'+(i*step-(k*.2333)/2+(Math.random()-.5)*step*.4)+'px;margin-bottom:'+(-Math.random()*4)+'px';bf.appendChild(f)}
+  }
+  if(gimg){gimg.addEventListener('load',function(){setTimeout(bar,30)});if(gimg.complete)setTimeout(bar,30)}
+  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){build();bar()},150)});
   function open(){run=false;box.textContent='';g.style.display='none';root.classList.remove('gated');others.forEach(function(e){e.removeAttribute('inert')});}
   var yes=document.getElementById('gyes'),no=document.getElementById('gno'),sorry=document.getElementById('gsorry');
   yes.addEventListener('click',open);
