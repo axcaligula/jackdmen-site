@@ -758,6 +758,14 @@ if(v==='dv'){var g=document.getElementById('gate');g.classList.add('dv');g.query
       <button class="tn-pic" type="button" data-open="pin" aria-label="Open the pin-up gallery"><img src="img/pin-drill.webp" alt="Pin-up: a saluting drill sergeant"><span>Open →</span></button>
       <div class="tn-txt"><small>Gallery</small><h2 class="zt" style="border:0;padding:0;margin:0">Pin-Ups</h2><p>Full-page pin-ups. One new man at a time.</p><div class="tn-btns"><button class="btn" type="button" data-open="pin">See the pin-ups</button></div></div>
     </div>
+    <div class="tn-ad">
+      <button class="tn-pic" type="button" data-open="head" aria-label="Open the headshots gallery"><img id="cyc-head" src="img/head-suit.webp" alt="A headshot drawing"><span>Open →</span></button>
+      <div class="tn-txt"><small>Gallery</small><h2 class="zt" style="border:0;padding:0;margin:0">Headshots</h2><p>Hot actor men, headshots only. A new face every few seconds.</p><div class="tn-btns"><button class="btn" type="button" data-open="head">See the headshots</button></div></div>
+    </div>
+    <div class="tn-ad">
+      <button class="tn-pic" type="button" data-open="nov" aria-label="Open the Novelas"><img id="cyc-nov" src="diamond/ad.jpg?v=1" alt="A page from a JACKDMEN novela"><span>Open →</span></button>
+      <div class="tn-txt"><small>Comic soap operas</small><h2 class="zt" style="border:0;padding:0;margin:0">Novelas</h2><p>Diamond in the Ruff and Fire Island. Flip through the drama.</p><div class="tn-btns"><button class="btn" type="button" data-open="nov">Read the novelas</button></div></div>
+    </div>
   </div>
 
   
@@ -1549,6 +1557,19 @@ var sd=document.querySelector('.pside');if(sd){var w=document.createElement('div
 (function(){var els=[].slice.call(document.querySelectorAll('.lpic.mm'));if(!els.length)return;var C=['#6b7a2f','#e8731a','#c4161c','#2b3fb5'],i=0;
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 setInterval(function(){i=(i+1)%C.length;els.forEach(function(e){e.style.backgroundColor=C[i]})},2200)})();
+</script>
+<script>
+(function(){
+function cyc(id,list,ms,alts){var im=document.getElementById(id);if(!im||!list.length)return;var deck=[],cur=-1;
+function next(){if(!deck.length){deck=list.map(function(_,i){return i});for(var i=deck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=deck[i];deck[i]=deck[j];deck[j]=t}if(deck[deck.length-1]===cur&&deck.length>1){deck.unshift(deck.pop())}}cur=deck.pop();return cur}
+function swap(){if(document.hidden)return;var n=next(),p=new Image();p.onload=function(){im.style.opacity=0;setTimeout(function(){im.src=list[n];im.alt=alts;im.style.opacity=1},280)};p.src=list[n]}
+im.style.transition='opacity .28s ease';var f=next();im.src=list[f];
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+setInterval(swap,ms)}
+var H=[].map.call(document.querySelectorAll('#headov .gb'),function(b){return b.getAttribute('data-src')});
+cyc('cyc-head',H,2800,'A headshot drawing');
+cyc('cyc-nov',['diamond/ad.jpg?v=1','diamond/p-02.jpg?v=1','diamond/p-03.jpg?v=1','novela/ad.jpg?v=4','novela/p-01.jpg?v=2','novela/p-02.jpg?v=2','novela/p-03.jpg?v=2'],3400,'A page from a JACKDMEN novela');
+})();
 </script>
 </body>
 </html>
