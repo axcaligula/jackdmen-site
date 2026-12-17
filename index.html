@@ -637,6 +637,9 @@ body{padding-bottom:0}
 #headov .pins .pf.raw .gb .pic{object-fit:cover}
 
 @media (max-width:640px){.ads2 .tn-ad .tn-pic span{display:none}}
+
+/* reader: lighter on phones so pinch-zoom does not crash the browser */
+@media (hover:none){#reader.on::before{animation:plin .9s cubic-bezier(.2,.8,.2,1) both}#reader::before{background-image:linear-gradient(rgba(4,6,13,.25),rgba(4,6,13,.25))!important;background-color:#0a1030}}
 </style>
 </head>
 <body>
@@ -1379,7 +1382,7 @@ function build(m){mode=m;st.classList.toggle('one',m==='one');var h='',k;
 function load(){var im=[].slice.call(bk.querySelectorAll('img[data-s]'));var t=0;im.forEach(function(x,n){setTimeout(function(){x.src=x.getAttribute('data-s');x.removeAttribute('data-s')},n<8?0:200+n*60)})}
 function max(){return mode==='one'?P-1:P/2-(CUR.nb?1:0)}
 function z(){var L=[].slice.call(bk.children),n=L.length;
-  L.forEach(function(l,k){var t=k<i;l.classList.toggle('t',t);l.style.zIndex=t?k+1:n-k});
+  L.forEach(function(l,k){var t=k<i;l.classList.toggle('t',t);l.style.zIndex=t?k+1:n-k;l.style.display=(k<i-2||k>i+2)?'none':''});
   if(mode==='two'){bk.style.transform=i===0?'translateX(-25%)':(i===n&&!CUR.nb?'translateX(25%)':'none');
     cnt.textContent=i===0?'Cover':(i===n&&!CUR.nb?'Back cover':'Pages '+(2*i)+'–'+(2*i+1))}
   else{bk.style.transform='none';cnt.textContent=i===0?'Cover':'Page '+(i+1)+' / '+P}}
