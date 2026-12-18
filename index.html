@@ -299,7 +299,7 @@ footer .legal{width:100%;font-size:1rem}
 @media (prefers-reduced-motion:reduce){.drip b{animation:none;height:var(--h,.3em)}}
 .wnad .tn-pic img{object-fit:contain;background:#000}
 .ov .wn{margin-top:0}
-.egp{height:100%;aspect-ratio:1/1;background:#6b7a2f;transition:background-color .9s ease;border:3px solid #000}
+.egp{height:100%;aspect-ratio:1/1;background:#000;border:3px solid #000}
 .egp img{width:100%;height:100%;display:block;object-fit:contain}
 .card.eagle .ci{padding:.8rem}
 #lb .lbp{display:flex;gap:.6rem;align-items:center;justify-content:center;min-width:0}
@@ -1063,12 +1063,12 @@ document.getElementById('sub').addEventListener('submit',function(e){
     <h2>What’s new</h2>
     <p class="zsub">New stickers, shirts and zines. Everything is at the shop.</p>
     <div class="cards">
-      <article class="card wide eagle"><div class="ci dk"><div class="egp" id="egp"><img src="img/eagle-art.webp" alt="Eagle shirt design: three rows of hanging tires above the Eagle logo"></div></div><div class="ct"><small>Shirt · <span id="egname">Olive</span></small><h3>Eagle shirt</h3><p>Designed for the Eagle. Olive, orange, red and royal blue. It’s all up to Eagle, whatever they do. Contact Eagle for more questions.</p></div></article>
+      <article class="card wide eagle"><div class="ci dk"><div class="egp" id="egp"><img id="egimg" src="img/eagle-olive.webp" alt="Eagle shirt design: three rows of hanging tires above the Eagle logo"></div></div><div class="ct"><small>Shirt · <span id="egname">Olive</span></small><h3>Eagle shirt</h3><p>Designed for the Eagle. Olive, orange, red and royal blue. It’s all up to Eagle, whatever they do. Contact Eagle for more questions.</p></div></article>
       <article class="card"><div class="ci fill poster"><img src="img/poster-target.webp" alt="JACKDMEN shooting-range target poster: a leather cop opening his jacket with scoring rings over his chest, boot prints that say Stand here, and the line Shoot loads not guns"></div><div class="ct"><small>Poster</small><h3>Shoot Loads Not Guns</h3><p>Range-style target poster. Stand here.</p><a class="btn" href="https://jackdmen.storenvy.com/products/37084714-poster-target-practice" target="_blank" rel="noopener">Buy here →</a></div></article>
       <article class="card"><div class="ci fill"><img src="img/s-juicy.webp" alt="JACKDMEN sticker: a muscular man in a cap and harness seen from behind, sitting on the logo, in blue and orange-red"></div><div class="ct"><small>New sticker</small><h3>Big juicy</h3><p>Big and juicy. Sold out for now.</p><a class="btn" href="https://jackdmen.storenvy.com/products/37025133-big-juicy-ass-sticker" target="_blank" rel="noopener">See it →</a></div></article>
       <article class="card"><div class="ci ys"><img src="img/s-new2.webp" alt="JACKDMEN sticker: a cop in a cap and sunglasses with a cigar, tearing his shirt open, above the star logo"></div><div class="ct"><small>Free with Tunnel</small><h3>Cop rip</h3><p>Every copy of Tunnel #1 comes with this sticker.</p><a class="btn" href="https://jackdmen.storenvy.com/products/37084711-tunnel-zine-1-police-issue" target="_blank" rel="noopener">Get Tunnel →</a></div></article>
       <article class="card"><div class="ci fill"><img src="img/s-spa.webp" alt="Jack's Men's Spa Services shirt design: a man with his head back and liquid dripping down his face, Facials by appointment"></div><div class="ct"><small>New shirt</small><h3>Jack&rsquo;s Men&rsquo;s Spa</h3><p>Facials by appointment. Preorder now.</p><a class="btn" href="https://jackdmen.storenvy.com/products/37073310-jack-s-mens-spa-t-shirt" target="_blank" rel="noopener">Preorder →</a></div></article>
-      <article class="card wide"><div class="ci"><img src="img/s-eagle.webp" alt="Red outline drawing of a cop with eagle wings"></div><div class="ct"><small>New sticker</small><h3>Eagle cop</h3><p>Fresh in the shop.</p><a class="btn" href="https://jackdmen.storenvy.com/" target="_blank" rel="noopener">Buy here →</a></div></article>
+      <article class="card"><div class="ci"><img src="img/s-eagle.webp" alt="Red outline drawing of a cop with eagle wings"></div><div class="ct"><small>New sticker</small><h3>Eagle cop</h3><p>Fresh in the shop.</p><a class="btn" href="https://jackdmen.storenvy.com/" target="_blank" rel="noopener">Buy here →</a></div></article>
       <article class="card"><div class="ci"><img src="img/s-redstar.webp" alt="JACKDMEN sticker: a leather man in a cap and harness"></div><div class="ct"><small>Sticker</small><h3>JACKDMEN</h3><p>Cap, harness and the star.</p><a class="btn" href="https://jackdmen.storenvy.com/" target="_blank" rel="noopener">Buy here →</a></div></article>
       <article class="card"><div class="ci"><img src="img/s-gold.webp" alt="Gold star JACKDMEN sticker"></div><div class="ct"><small>Sticker</small><h3>Gold star</h3><p>For the gold star gays.</p><a class="btn" href="https://jackdmen.storenvy.com/" target="_blank" rel="noopener">Buy here →</a></div></article>
       <article class="card"><div class="ci"><img src="img/s-silver.webp" alt="Silver star JACKDMEN sticker"></div><div class="ct"><small>Sticker</small><h3>Silver star</h3><p>Same star, silver shine.</p><a class="btn" href="https://jackdmen.storenvy.com/" target="_blank" rel="noopener">Buy here →</a></div></article>
@@ -1476,9 +1476,10 @@ for(k=0;k<t.length;k++){var c=t[k];if(c===' '){o+=' ';continue}n++;
 var d=1+(n%3===0?1:0),dr='';for(var m=0;m<d;m++){dr+='<b style="left:'+(18+((n*37+m*41)%55))+'%;--h:'+(.22+((n*13+m*7)%9)/16).toFixed(2)+'em;animation-delay:-'+(((n*7+m*5)%32)/10).toFixed(1)+'s;animation-duration:'+(2.6+((n*3)%5)/4).toFixed(2)+'s"></b>'}
 o+='<i>'+c+dr+'</i>'}
 sp.innerHTML=o})();
-(function(){var p=$('egp'),n=$('egname');if(!p)return;var C=[['Olive','#6b7a2f'],['Orange','#e8731a'],['Red','#c4161c'],['Royal blue','#2b3fb5']],i=0;
-function go(){p.style.backgroundColor=C[i][1];n.textContent=C[i][0];i=(i+1)%C.length}go();
-if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(go,2200)})();
+(function(){var p=$('egimg'),n=$('egname');if(!p)return;var C=[['Olive','img/eagle-olive.webp'],['Orange','img/eagle-orange.webp'],['Red','img/eagle-red.webp'],['Royal blue','img/eagle-blue.webp']],i=0;
+C.forEach(function(c){var x=new Image();x.src=c[1]});
+function go(){p.src=C[i][1];n.textContent=C[i][0];i=(i+1)%C.length}go();
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(go,1000)})();
 (function(){var bar=document.querySelector('.bar');function m(){document.documentElement.style.setProperty('--barh',bar.offsetHeight+'px')}m();window.addEventListener('resize',m);if(window.ResizeObserver)new ResizeObserver(m).observe(bar);
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.bar nav a, .bar .logo');if(a&&a.classList.contains('logo')){e.preventDefault();closeAll();window.scrollTo({top:0});if(history.replaceState)history.replaceState(null,'',location.pathname+location.search);return}if(a&&(document.querySelector('.ov.on')||$('reader').classList.contains('on'))){closeAll()}},true)})();
 (function(){var T=new Date('2027-06-21T00:00:00-04:00').getTime(),el={d:$('cdd'),h:$('cdh'),m:$('cdm'),s:$('cds')};function p(n){return n<10?'0'+n:''+n}
@@ -1494,12 +1495,12 @@ function cardItem(c){var im=[].slice.call(c.querySelectorAll('.ci img')).map(fun
   var eg=c.classList.contains('eagle'),bg=eg?'':(c.querySelector('.ci.poster')?'#e6e3df':c.querySelector('.ci img[src*="s-spa"]')?'#92c1f0':c.querySelector('.ci img[src*="s-juicy"]')?'#4a73e6':c.querySelector('.ci.dk')?'#04060d':c.querySelector('.ci.ys')?'#c3b800 url(img/yelpat2.webp) center/cover':PATBG);
   var h=c.querySelector('h3'),p=c.querySelector('p'),sm=c.querySelector('small');
   return {imgs:im,bg:bg,eg:eg,t:(sm?sm.textContent.replace(/\s+/g,' ')+' — ':'')+(h?h.textContent:''),b:p?p.textContent:'',shop:!!c.querySelector('a.btn')}}
-var EGC=[['Olive','#6b7a2f'],['Orange','#e8731a'],['Red','#c4161c'],['Royal blue','#2b3fb5']],egT=null,egI=0;
+var EGC=[['Olive','img/eagle-olive.webp'],['Orange','img/eagle-orange.webp'],['Red','img/eagle-red.webp'],['Royal blue','img/eagle-blue.webp']],egT=null,egI=0;
 function egStop(){if(egT){clearInterval(egT);egT=null}}
-function egStart(){egStop();egI=0;function t(){if(!lb.classList.contains('on')){egStop();return}var c=EGC[egI%4];$('lbimg').style.transition='background-color .9s ease';$('lbimg').style.backgroundColor=c[1];$('lbt').textContent=c[0];$('lbb').textContent='Eagle shirt. It\u2019s all up to Eagle, whatever they do.';egI++}
-  t();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)egT=setInterval(t,2200)}
+function egStart(){egStop();egI=0;function t(){if(!lb.classList.contains('on')){egStop();return}var c=EGC[egI%4];$('lbimg').style.background='#000';$('lbimg').src=c[1];$('lbt').textContent=c[0];$('lbb').textContent='Eagle shirt. It\u2019s all up to Eagle, whatever they do.';egI++}
+  t();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)egT=setInterval(t,1000)}
 function show(list,n){if(n<0||n>=list.length)return;egStop();$('lbimg').style.transition='';LST=list;gi=n;var it=list[gi],a=$('lbimg'),b2=$('lbimg2');$('lbimg').parentNode.classList.toggle('pinf',!!it.pin);var last=gi===list.length-1;$('lbend').hidden=!last;$('lbnext').disabled=last;$('lbprev').disabled=gi===0;
-  a.src=it.imgs[0].s;a.alt=it.imgs[0].a;a.style.background=it.eg?($('egp')?$('egp').style.backgroundColor:'#6b7a2f'):it.bg;
+  a.src=it.imgs[0].s;a.alt=it.imgs[0].a;a.style.background=it.eg?'#000':it.bg;
   $('lbimg').parentNode.classList.toggle('two',!!it.imgs[1]);if(it.imgs[1]){b2.src=it.imgs[1].s;b2.alt=it.imgs[1].a;b2.hidden=false;b2.style.background=it.bg}else{b2.hidden=true}
   $('lbt').textContent=it.t;$('lbb').textContent=it.b;$('lbshop').style.display=it.shop?'':'none';
   lb.classList.add('on');root.classList.add('reading');if(it.eg)egStart()}
